@@ -1,0 +1,54 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+*.egg-info/
+*.egg
+dist/
+build/
+eggs/
+sdist/
+wheels/
+
+# Virtual environments
+.venv/
+venv/
+env/
+ENV/
+
+# IDE / Editor
+.qoder/
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# Environment
+.env
+.env.local
+.env.*.local
+supabase/.env
+
+# Generated output
+dados/processados/
+dados/processados/**
+
+# Real patient data (keep instruction file)
+data/real/*
+!data/real/EXAMES_AQUI.md
+
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Logs
+*.log
+logs/
+# Ignora tudo dentro da pasta real
+data/real/*
+
+# Mas abre uma exceção para o arquivo de instrução
+!data/real/EXAMES_AQUI.md

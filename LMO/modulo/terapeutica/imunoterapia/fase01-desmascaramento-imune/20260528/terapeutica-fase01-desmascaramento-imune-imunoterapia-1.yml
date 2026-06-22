@@ -1,0 +1,44 @@
+dominio: "pemap.etfactura.guaranicolaborativo"
+modulo: "terapeutica"
+construcao: "fase01-desmascaramento-imune"
+interação: 1
+observador: "hablarcon.marvila@gmail.com"
+premissas: |
+  - Fase 01: Desmascaramento imune via checkpoint inhibitor (anti-PD-L1)
+  - Droga: Avelumab (monoclonal anti-PD-L1), dose 10 mg/kg IV, Q2W (6-8 ciclos)
+  - Mecanismo: bloqueia interação PD-L1/PD-1, restaurando atividade citotóxica CD8+
+  - Duração: 42 dias (6 ciclos de 14 dias)
+  - O efeito é simulado no Vivarium via ativar_checkpoint_inhibitor()
+  - A afinidade (Kd) deve vir do Alpha Fold 3 para dose otimizada
+  - CD8+ T cells infiltram e produzem IFN-γ, que ativa macrófagos
+  - Nenhuma ação pode ser executada sem autorização explícita do observador
+  - Cada nova interação nesta construção deve incrementar o campo interação e gerar novo arquivo
+avaliacao: "Fase 01 implementada no orquestrador (simular_fase_01_desmascaramento_imune). Código funcional com logging de CD8, IFN-γ e PD-L1 a cada ciclo. Parâmetros no YAML: enabled=true, dose=10 mg/kg, intervalo=14 dias, Ctrough=1.2 μM. Eficiência de bloqueio PD-L1 = 90%. Ainda usa afinidade genérica (não integrada com Alpha Fold 3)."
+analise:
+  - pergunta: "Observador, a eficácia de 90% de bloqueio é mantida durante todo o ciclo de 14 dias?"
+    resposta: "Não. A concentração do anticorpo decai com a meia-vida (t½ ~20h). O bloqueio é máximo no pico (pós-infusão) e mínimo no vale (próxima dose). Devemos modelar farmacocinética real."
+  - pergunta: "O aumento de CD8 (3x) está calibrado com dados clínicos?"
+    resposta: "É uma estimativa conservadora baseada em dados de CheckMate e KEYNOTE. A infiltração CD8 em HGSOC varia de 2-5x após anti-PD-L1. O valor de 3x é razoável."
+  - pergunta: "Devemos incluir PD-1 (receptor) além de PD-L1 (ligante) no modelo?"
+    resposta: "Sim, futuramente. Atualmente modelamos apenas PD-L1. PD-1 em CD8+ esgotados (exaustos) é um fator limitante da resposta que pode ser adicionado."
+síntese: |
+  ## Síntese — Interação 1: Fase 01 — Desmascaramento Imune
+  ### Propósito
+  Restaurar a vigilância imunológica contra o tumor bloqueando o eixo PD-L1/PD-1.
+  ### Status: ✅ COMPLETO (80%)
+  - Implementado no orquestrador e funcional
+  - Parâmetros configuráveis via YAML
+  - Logging de CD8, IFN-γ, PD-L1 por ciclo
+  ### Pendências
+  - Integrar farmacocinética real (decaindo entre doses)
+  - Integrar Kd do Alpha Fold 3 para dose otimizada
+  - Modelar PD-1 em CD8+ exaustos
+  - Validar predições com dados clínicos
+  ### Comandos a Executar (após autorização)
+  1. Implementar modelo farmacocinético (PK) no Vivarium
+  2. Conectar adapter Alpha Fold 3 → dose
+  3. Adicionar variável PD-1 ao modelo
+  ### Observação
+  O status só será alterado quando o observador disser que mudou.
+  Nenhuma ação será tomada sem autorização explícita do observador.
+status: "meio"

@@ -1,0 +1,199 @@
+# ============================================================================
+# PEMAP - Parâmetros do Gêmeo Digital
+# ============================================================================
+# Configuração centralizada para simulações Morpheus e Vivarium
+# Caso: Melissa Caetano - Carcinoma Seroso de Alto Grau (HGSOC)
+
+# ============================================================================
+# 1. PARÂMETROS DA PACIENTE
+# ============================================================================
+paciente:
+  nome: "Melissa Caetano"
+  idade: 48
+  diagnostico: "HGSOC (Carcinoma Seroso de Alto Grau)"
+  estadio: "IV"
+  t_p53_status: "mutante (bialélico inativado)"
+  brca_status: "BRCA1 POSITIVO (mutação patogênica)"
+  
+# ============================================================================
+# 2. MORPHEUS - RIGIDEZ DA MATRIZ ECM
+# ============================================================================
+morpheus:
+  # Parâmetros de rigidez da matriz extracelular
+  rigidez:
+    rigidez_basal_kpa: 1.0          # Tecido normal: ~1 kPa
+    rigidez_tumor_kpa: 25.0         # HGSOC agressivo: até 30 kPa
+    elastina_percentual: 0.15       # Deposição de elastina (15%)
+    colageno_tipo_i_percentual: 0.40  # Colágeno tipo I (40% da ECM)
+    colageno_tipo_iv_percentual: 0.10  # Colágeno tipo IV (membranas basais)
+    glicosaminoglicanos_percentual: 0.20  # GAGs (hidrogel)
+    proteoglicanos_percentual: 0.15   # Proteoglicanos (perlecan, versican)
+
+  # Metaloproteinases de matriz (remodelação)
+  mmp:
+    mmp2_basal_ng_ml: 10.0
+    mmp2_tumor_ng_ml: 150.0         # Superexpresso em HGSOC
+    mmp9_basal_ng_ml: 5.0
+    mmp9_tumor_ng_ml: 120.0
+    timp1_basal_ng_ml: 50.0
+    timp1_tumor_ng_ml: 30.0         # Invertido: menos inibidor
+    timp2_basal_ng_ml: 60.0
+    timp2_tumor_ng_ml: 35.0
+
+  # Fibroblastos associados a cancêr (CAFs)
+  cafs:
+    densidade_cafs_por_mm2: 250      # CAFs por mm² (normal: ~50)
+    fenotipo_alpha_sma: 0.85        # α-SMA+ (miofibroblastos, 0-1)
+    producao_tgfb_pg_ml_dia: 500    # TGF-β por CAF/dia
+    producao_pdgf_pg_ml_dia: 300    # PDGF por CAF/dia
+    producao_colageno_ng_ml_dia: 200  # Síntese de colágeno
+    taxa_adesao_celular: 0.75       # Forte aderência célula-ECM
+    velocidad_migracao_um_h: 0.5    # Baixa motilidade (ancorados)
+
+  # Remodelação da matriz por inibidores (simulação - Fase 02)
+  inibidores:
+    fak_inibidor:
+      presente: false               # Ativado na Fase 02
+      concentracao_um: 0.0          # Defantinibe, VS-6063
+      eficiencia_reducao_cafs: 0.6  # Reduz 60% de CAFs viáveis
+    
+    tgfb_inibidor:
+      presente: false
+      concentracao_um: 0.0
+      eficiencia_bloqueio_tgfb: 0.8  # Bloqueia 80% de TGF-β sintetico
+
+# ============================================================================
+# 3. VIVARIUM - MICROAMBIENTE (FLUXO METABÓLICO + EVASÃO IMUNE)
+# ============================================================================
+vivarium:
+  # Dimensões do microambiente
+  geometria:
+    dimensao_x_um: 500             # Microabiente 500x500x100 μm
+    dimensao_y_um: 500
+    dimensao_z_um: 100
+    resolucao_grid_um: 10           # Resolução de discretização
+
+  # Fluxo metabólico (Glutaminólise)
+  metabolismo:
+    # Glicose
+    glicose_basal_mm: 5.0           # Glicose basal (~5 mM)
+    glicose_tumor_mm: 0.5           # Tumores consomem 90% (Warburg)
+    taxa_consumo_glicose_mm_h: 0.2  # Taxa de consumo
+    producao_lactato_mm_h: 0.3      # Lactato (acidificação)
+
+    # Glutamina (glutaminólise)
+    glutamina_basal_mm: 0.6
+    glutamina_tumor_mm: 0.1         # Tumores sequestram glutamina
+    taxa_consumo_glutamina_mm_h: 0.15
+    producao_amonia_mm_h: 0.08      # Amônia (imunossupressão)
+
+    # Arginine (fator imunossupressor)
+    arginina_basal_um: 100.0
+    arginina_tumor_um: 20.0         # Depleção por óxido nítrico
+    taxa_consumo_arginina_mm_h: 0.05
+
+    # pH e acidificação
+    ph_normal: 7.4
+    ph_tumor: 6.5                   # Tumor é acidótico (lactato)
+    ph_periférico: 7.0              # Zona intermediária
+
+  # Evasão imune (citocinas, checkpoints)
+  imunologia:
+    # Expressão de PD-L1
+    pdl1_basal_percentual: 0.05     # Células normais PD-L1 baixo
+    pdl1_tumor_percentual: 0.85     # HGSOC frequentemente PD-L1+
+    pdl1_densidade_moleculas_m2: 500000  # ~500k moléculas/célula
+
+    # Citocinas imunossupressoras
+    il10_pg_ml: 45.0                # IL-10 (imunossupressor)
+    tgfb_pg_ml: 150.0               # TGF-β (principal fator)
+    il6_pg_ml: 80.0                 # IL-6 (crosstalk inflamação)
+
+    # Infiltração linfocitária
+    linfocitos_t_cd8_basais_mm2: 150  # Densidade basal (normal > 300)
+    linfocitos_t_cd8_tumor_mm2: 30    # Tumor infiltrado redido (crioablação)
+    densidade_tregs_mm2: 80           # Tregs (supressor)
+    ra_cd8_treg: 0.375               # Razão CD8/Treg (tumoral: <0.5)
+
+    # Checkpoint inhibitors (simulação - Fase 01)
+    checkpoint_inhibitor:
+      presente: false               # Anti-PD-L1/PD-1
+      tipo: "avelumab"              # Ou atezolizumab
+      concentracao_um: 0.0
+      eficiencia_bloqueio_pdl1: 0.9  # Bloqueia 90% de PD-L1
+      aumento_cd8_infiltracao: 3.0   # 3x aumento de CD8+ infiltração
+
+  # Moléculas efetoras de morte celular
+  citotoxicidade:
+    granzima_b_basal_fm: 10.0       # Granzima B (CD8 ativa)
+    perforina_basal_fm: 5.0         # Perforina
+    fas_ligando_basal_fm: 2.0       # FasL
+
+    # Resposta em estimulação (ACT, CAR-T)
+    granzima_b_estimulada_fm: 150.0  # Com coestimulação
+    indice_morte_alvo_sob_ativacao: 15.0  # 15x aumento taxa apoptose
+
+# ============================================================================
+# 4. INTEGRAÇÃO TERAPÊUTICA
+# ============================================================================
+terapeutica:
+  fase_atual: 1                     # Fase 01: Desmascarar
+  dia_inicio_simulacao: 0
+  dia_fim_simulacao: 100            # 42 + 30 + 21 = 93 dias + margem
+
+  # Fase 01: Desmascaramento imune (Anti-PD-L1 + ativação)
+  fase_01_desmascarar:
+    enabled: true
+    ici_tipo: "avelumab"            # Monoclonal anti-PD-L1
+    dose_mg_kg: 10.0                # 10 mg/kg (IV)
+    intervalo_dias: 14              # Q2W
+    concentracao_estado_estacionario_um: 1.2  # Ctrough estimado
+
+    # Fase 02: Destruição estromal (Inibidores FAK/TGF-β)
+  # ⭐ ATIVADA — Prepara terreno para penetração do PARP inibidor
+  fase_02_destruicao:
+    enabled: true                   # ⭐ ATIVADA — Reduz rigidez para Fase 03
+    fak_inibidor_tipo: "defantinibe"  # VS-6063
+    fak_dose_mg_dia: 400.0
+    tgfb_inibidor_tipo: "galunisertib"
+    tgfb_dose_mg_dia: 160.0
+
+    # Fase 03: Incineração (Nanopartículas anti-Sox2 + PARP inibidor + WEE1 inibidor)
+  # ⭐ VALIDADA pelo laudo Dasa Genômica: BRCA1 POSITIVO + HRD POSITIVO
+  # PARP sensibilidade: 4.0x (efeito composto BRCA1+HRD)
+  fase_03_incineracao:
+    enabled: true                     # ⭐ ATIVADA — Laudo confirma letalidade sintética
+    parp_inibidor_tipo: "olaparibe"   # PARP inibidor primário (BRCA1+)
+    parp_dose_mg_dia: 400.0           # Dose padrão Olaparibe (400mg BID)
+    nano_particulas_sox2: true        # Ativado — siRNA anti-Sox2 como reforço
+    wee1_inibidor_tipo: "adavosertibe"  # AZD1775 / MK-1775
+    wee1_dose_mg_dia: 225.0           # 225mg BID (dias 1-5/semana)
+    sinergia_combinada: true          # PARP + WEE1 = letalidade sintética máxima
+
+# ============================================================================
+# 5. PARÂMETROS DE SIMULAÇÃO
+# ============================================================================
+simulacao:
+  # Integração numérica
+  time_step_h: 0.1                  # Passo de tempo: 0.1 hora (~6 min)
+  solver: "rk45"                    # Runge-Kutta 45
+
+  # Saídas
+  salvando_resultados_cada_h: 6     # Log a cada 6 horas
+  formato_saida: "hdf5"             # HDF5 para big data
+  diretorio_saida: "./dados/processados/gemeo_digital"
+
+  # Validação
+  modo_debug: false
+  verbose: true
+  seed_random: 42                   # Reprodutibilidade
+
+# ============================================================================
+# 6. CONSTANTES BIOLÓGICAS (SO LEITURA)
+# ============================================================================
+constantes:
+  pressao_osmotic_tumor_mmhg: 40    # Pressão oncótica (tumores)
+  densidade_celular_tumor_mm3: 1e7  # ~10^7 células/mm³
+  volume_medio_celula_um3: 4000     # ~4000 μm³
+  metabolismo_basal_atp_h: 1.0      # 1 ATP/h por célula
+  taxa_divisao_tumor_h: 0.03        # Tempo duplicação ~24-48h

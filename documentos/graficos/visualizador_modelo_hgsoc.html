@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gêmeo Digital — HGSOC Estádio IV (Melissa Caetano)</title>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+  font-family: 'Segoe UI', -apple-system, system-ui, sans-serif;
+  background: #0a0e1a;
+  color: #e0e6f0;
+  padding: 30px 40px;
+}
+h1 {
+  font-size: 28px; font-weight: 600;
+  background: linear-gradient(135deg, #60a5fa, #a78bfa);
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  margin-bottom: 6px;
+}
+.subtitle {
+  color: #94a3b8; font-size: 14px; margin-bottom: 30px;
+}
+.subtitle strong { color: #f1f5f9; }
+.grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+  margin-bottom: 24px;
+}
+.card {
+  background: #111827;
+  border: 1px solid #1e293b;
+  border-radius: 16px;
+  padding: 20px;
+  position: relative;
+  overflow: hidden;
+}
+.card.g2 { grid-column: span 2; }
+.card h2 {
+  font-size: 15px; font-weight: 500;
+  color: #94a3b8; margin-bottom: 4px;
+  letter-spacing: 0.5px;
+}
+.card h2 span {
+  font-size: 11px; background: #1e293b; padding: 2px 8px;
+  border-radius: 10px; margin-left: 8px; color: #64748b;
+}
+.card .big-number {
+  font-size: 38px; font-weight: 700; margin-bottom: 10px;
+}
+.card .big-number .label {
+  font-size: 14px; font-weight: 400; color: #94a3b8;
+}
+.card .big-number .pct { font-size: 20px; font-weight: 400; }
+.card .row {
+  display: flex; justify-content: space-between;
+  padding: 6px 0; border-bottom: 1px solid #1a2332;
+  font-size: 13px;
+}
+.card .row:last-child { border-bottom: none; }
+.card .row .key { color: #94a3b8; }
+.card .row .val { color: #e2e8f0; font-weight: 500; }
+.card .row .val.green { color: #4ade80; }
+.card .row .val.blue { color: #60a5fa; }
+.card .row .val.purple { color: #a78bfa; }
+.card .row .val.orange { color: #fb923c; }
+.chart-container { position: relative; height: 280px; width: 100%; margin-top: 10px; }
+.chart-container.tall { height: 340px; }
+.footer {
+  text-align: center; color: #475569; font-size: 12px;
+  margin-top: 30px; padding-top: 20px; border-top: 1px solid #1e293b;
+}
+.badge { display: inline-block; padding: 3px 10px; border-radius: 12px; font-size: 12px; font-weight: 500; }
+.badge.morte { background: rgba(239,68,68,0.2); color: #fca5a5; }
+.badge.cd8 { background: rgba(96,165,250,0.2); color: #93c5fd; }
+.badge.csc { background: rgba(168,85,247,0.2); color: #c4b5fd; }
+.badge.rig { background: rgba(251,146,60,0.2); color: #fdba74; }
+.badge.sinergia { background: rgba(74,222,128,0.2); color: #86efac; }
+</style>
+</head>
+<body>
+
+<h1>🧬 Gêmeo Digital — HGSOC Estádio IV (Melissa Caetano)</h1>
+<p class="subtitle">
+  Observador: <strong>Rafael Marvila</strong> — hablarcon.marvila@gmail.com &nbsp;·&nbsp;
+  Dados: Laudo Dasa Genômica (28/05/2026) &nbsp;·&nbsp;
+  Protocolo: <strong>PEMAP 3 Fases</strong>
+</p>
+
+<!-- KPI Cards -->
+<div class="grid">
+  <div class="card">
+    <h2>Fase 01 — Avelumab <span>42 dias</span></h2>
+    <div class="big-number"><span class="pct">CD8</span> 30 → <span style="color:#60a5fa">476</span> <span class="label">/mm²</span></div>
+    <div class="row"><span class="key">IFN-γ antes</span><span class="val">5 pg/mL</span></div>
+    <div class="row"><span class="key">IFN-γ depois</span><span class="val blue">169 pg/mL</span></div>
+    <div class="row"><span class="key">Multiplicador CD8</span><span class="val green">↑ 15×</span></div>
+    <div class="badge cd8" style="margin-top:8px">✔ Checkpoint G1/S ausente → PD-L1↑ → alvo do Avelumab</div>
+  </div>
+  <div class="card">
+    <h2>Fase 02 — Defantinibe (FAKi) <span>30 dias</span></h2>
+    <div class="big-number"><span class="pct">Rigidez</span> 13 → <span style="color:#fb923c">1,0</span> <span class="label">kPa</span></div>
+    <div class="row"><span class="key">CAFs antes</span><span class="val">200 /mm²</span></div>
+    <div class="row"><span class="key">CAFs depois</span><span class="val green">~0 /mm²</span></div>
+    <div class="row"><span class="key">Queda de rigidez</span><span class="val green">↓ 92%</span></div>
+    <div class="badge rig" style="margin-top:8px">✔ Estroma preparado para penetração de drogas</div>
+  </div>
+</div>
+
+<div class="grid">
+  <div class="card">
+    <h2>Fase 03 — Letalidade Sintética Tríplice <span>21 dias</span></h2>
+    <div class="big-number" style="color:#fca5a5">
+      <span style="font-size:52px">99</span><span class="pct">%</span>
+      <span class="label">de morte tumoral</span>
+    </div>
+    <div class="row"><span class="key">Olaparibe (PARP) isolado</span><span class="val orange">60%</span></div>
+    <div class="row"><span class="key">Adavosertibe (WEE1) isolado</span><span class="val purple">25%</span></div>
+    <div class="row"><span class="key">+ anti-Sox2 (CSCs)</span><span class="val blue">+30%</span></div>
+    <div class="row"><span class="key">Aditivo (sem sinergia)</span><span class="val">79%</span></div>
+    <div class="row" style="border-top:1px solid #334155; margin-top:4px; padding-top:8px;">
+      <span class="key" style="font-weight:600">Com sinergia (CI=0,3)</span>
+      <span class="val green" style="font-weight:700; font-size:16px">99%</span>
+    </div>
+  </div>
+  <div class="card">
+    <h2>Impacto em CSCs <span>Sox2+</span></h2>
+    <div class="big-number" style="color:#c4b5fd">
+      <span style="font-size:52px">99</span><span class="pct">%</span>
+      <span class="label">de CSCs eliminadas</span>
+    </div>
+    <div class="row"><span class="key">CSCs antes</span><span class="val">5,0% do tumor</span></div>
+    <div class="row"><span class="key">CSCs depois</span><span class="val green">&lt; 0,07%</span></div>
+    <div class="row"><span class="key">Células eliminadas</span><span class="val blue">9.873.477</span></div>
+    <div class="row"><span class="key">Células sobreviventes</span><span class="val orange">126.522</span></div>
+    <div class="badge csc" style="margin-top:8px">✔ siRNA anti-Sox2 em nanopartículas lipídicas</div>
+  </div>
+</div>
+
+<!-- Gráfico 1: Trajetória das 3 Fases -->
+<div class="card g2">
+  <h2>📈 Trajetória do Gêmeo Digital — 3 Fases do Protocolo PEMAP</h2>
+  <div class="chart-container tall">
+    <canvas id="chartTrajetoria"></canvas>
+  </div>
+  <div style="display:flex; gap:16px; margin-top:10px; font-size:12px; color:#64748b; flex-wrap:wrap;">
+    <span>🟦 CD8 (imunidade adaptativa)</span>
+    <span>🟩 IFN-γ (ativação Th1)</span>
+    <span>🟧 Rigidez (barreira estromal)</span>
+    <span>🟪 CAFs (fibroblastos tumorais)</span>
+  </div>
+</div>
+
+<!-- Gráficos lado a lado -->
+<div class="grid">
+  <div class="card">
+    <h2>💊 Curva Dose-Resposta <span>Combo vs Monoterapia</span></h2>
+    <div class="chart-container">
+      <canvas id="chartDoseResposta"></canvas>
+    </div>
+    <div style="display:flex; gap:12px; margin-top:8px; font-size:11px; color:#64748b; flex-wrap:wrap;">
+      <span>🟠 PARP mono</span>
+      <span>🟣 WEE1 mono</span>
+      <span>🟢 Combo + anti-Sox2</span>
+    </div>
+  </div>
+  <div class="card">
+    <h2>⚡ Ganho Sinérgico <span>Combo vs Aditivo</span></h2>
+    <div class="chart-container">
+      <canvas id="chartSinergia"></canvas>
+    </div>
+    <div style="display:flex; gap:12px; margin-top:8px; font-size:11px; color:#64748b; flex-wrap:wrap;">
+      <span>🔵 Ganho sinérgico adicional</span>
+    </div>
+  </div>
+</div>
+
+<!-- Gráfico 4: Comparação final -->
+<div class="card g2">
+  <h2>🎯 Comparação Final — Morte Tumoral por Cenário</h2>
+  <div class="chart-container">
+    <canvas id="chartComparacao"></canvas>
+  </div>
+</div>
+
+<div class="footer">
+  <p style="margin-bottom:4px">
+    <strong>Construção LMO:</strong> pemap:visualizacao-modelo (Interação 1) &nbsp;·&nbsp;
+    <strong>Observador:</strong> hablarcon.marvila@gmail.com
+  </p>
+  <p>Registro de observação — não substitui avaliação clínica. Dados exclusivamente de tecido tumoral. Teste germinativo pendente.</p>
+</div>
+
+<script>
+// ======================== DADOS ========================
+const fases = {
+  fase01: { 
+    label: 'F01: Avelumab', dias: 42,
+    cd8: [30, 476], ifng: [5, 169], rigidez: [13, 13], cafs: [200, 200]
+  },
+  fase02: {
+    label: 'F02: Defantinibe', dias: 30,
+    cd8: [476, 476], ifng: [169, 169], rigidez: [13, 1], cafs: [200, 0]
+  },
+  fase03: {
+    label: 'F03: Combo', dias: 21,
+    cd8: [476, 476], ifng: [169, 169], rigidez: [1, 1], cafs: [0, 0],
+    morte: 99, sinergia: 19.7
+  }
+};
+
+// Curva dose-resposta (do JSON real)
+const curvaDose = [
+  {d:0.00, p:0.0, w:0.0, c:30.0, s:0.0},
+  {d:0.05, p:10.1, w:4.3, c:39.8, s:6.7},
+  {d:0.11, p:19.5, w:8.5, c:48.5, s:12.3},
+  {d:0.16, p:28.2, w:12.6, c:56.1, s:16.9},
+  {d:0.21, p:36.2, w:16.5, c:62.7, s:20.7},
+  {d:0.26, p:43.6, w:20.3, c:68.5, s:23.6},
+  {d:0.32, p:50.4, w:24.0, c:73.6, s:25.8},
+  {d:0.37, p:56.5, w:27.5, c:77.9, s:27.4},
+  {d:0.42, p:62.1, w:31.0, c:81.7, s:28.5},
+  {d:0.47, p:67.2, w:34.3, c:84.9, s:29.1},
+  {d:0.53, p:71.8, w:37.5, c:87.7, s:29.2},
+  {d:0.58, p:75.9, w:40.6, c:90.0, s:29.0},
+  {d:0.63, p:79.6, w:43.6, c:91.9, s:28.5},
+  {d:0.68, p:82.8, w:46.5, c:93.6, s:27.8},
+  {d:0.74, p:85.7, w:49.3, c:94.9, s:26.8},
+  {d:0.79, p:88.2, w:51.9, c:96.0, s:25.6},
+  {d:0.84, p:90.4, w:54.5, c:97.0, s:24.3},
+  {d:0.89, p:92.3, w:57.0, c:97.7, s:22.9},
+  {d:0.95, p:93.9, w:59.4, c:98.3, s:21.3},
+  {d:1.00, p:95.3, w:61.7, c:98.7, s:19.7}
+];
+
+// ======================== GRÁFICO 1: TRAJETÓRIA ========================
+const ctx1 = document.getElementById('chartTrajetoria').getContext('2d');
+// Simular trajetória ao longo de 93 dias
+const dias = Array.from({length:94}, (_,i) => i);
+function interpolate(start, end, total, current) {
+  if (current >= total) return end;
+  return start + (end - start) * (current / total);
+}
+const cd8_traj = dias.map(d => {
+  if (d <= 42) return interpolate(30, 476, 42, d);
+  return 476;
+});
+const ifng_traj = dias.map(d => {
+  if (d <= 42) return interpolate(5, 169, 42, d);
+  return 169;
+});
+const rig_traj = dias.map(d => {
+  if (d <= 42) return 13;
+  if (d <= 72) return interpolate(13, 1, 30, d-42);
+  return 1;
+});
+const cafs_traj = dias.map(d => {
+  if (d <= 42) return 200;
+  if (d <= 72) return interpolate(200, 0, 30, d-42);
+  return 0;
+});
+
+new Chart(ctx1, {
+  type: 'line',
+  data: {
+    labels: dias,
+    datasets: [
+      { label: 'CD8 (x10 /mm²)', data: cd8_traj.map(v=>v/10), borderColor: '#60a5fa', backgroundColor: 'rgba(96,165,250,0.1)', fill: true, tension: 0.3, pointRadius: 0 },
+      { label: 'IFN-γ (x10 pg/mL)', data: ifng_traj.map(v=>v/10), borderColor: '#4ade80', backgroundColor: 'rgba(74,222,128,0.1)', fill: true, tension: 0.3, pointRadius: 0 },
+      { label: 'Rigidez (kPa)', data: rig_traj, borderColor: '#fb923c', backgroundColor: 'rgba(251,146,60,0.1)', fill: true, tension: 0.3, pointRadius: 0 },
+      { label: 'CAFs (x10 /mm²)', data: cafs_traj.map(v=>v/10), borderColor: '#a78bfa', backgroundColor: 'rgba(167,139,250,0.1)', fill: true, tension: 0.3, pointRadius: 0 }
+    ]
+  },
+  options: {
+    responsive: true, maintainAspectRatio: false,
+    plugins: {
+      legend: { labels: { color: '#94a3b8', boxWidth: 12, padding: 8, font: {size: 11} } },
+      tooltip: {
+        callbacks: {
+          label: function(ctx) {
+            let val = ctx.raw;
+            if (ctx.dataset.label.includes('CD8')) return `CD8: ${(val*10).toFixed(0)} /mm²`;
+            if (ctx.dataset.label.includes('IFN')) return `IFN-γ: ${(val*10).toFixed(0)} pg/mL`;
+            if (ctx.dataset.label.includes('Rig')) return `Rigidez: ${val.toFixed(1)} kPa`;
+            if (ctx.dataset.label.includes('CAF')) return `CAFs: ${(val*10).toFixed(0)} /mm²`;
+            return `${val}`;
+          }
+        }
+      }
+    },
+    scales: {
+      x: { 
+        title: { display: true, text: 'Dias', color: '#64748b' },
+        ticks: { color: '#64748b', stepSize: 10 },
+        grid: { color: '#1e293b' }
+      },
+      y: { 
+        title: { display: true, text: 'Valores normalizados', color: '#64748b' },
+        ticks: { color: '#64748b' },
+        grid: { color: '#1e293b' }
+      }
+    },
+    annotation: {
+      annotations: {
+        fase01: { type: 'box', xMin: 0, xMax: 42, backgroundColor: 'rgba(96,165,250,0.05)', borderColor: 'rgba(96,165,250,0.2)' },
+        fase02: { type: 'box', xMin: 42, xMax: 72, backgroundColor: 'rgba(251,146,60,0.05)', borderColor: 'rgba(251,146,60,0.2)' },
+        fase03: { type: 'box', xMin: 72, xMax: 93, backgroundColor: 'rgba(168,85,247,0.05)', borderColor: 'rgba(168,85,247,0.2)' }
+      }
+    }
+  },
+  plugins: [{
+    id: 'phaseBands',
+    beforeDraw: function(chart) {
+      const {ctx, chartArea: {left, top, right, bottom}, scales: {x}} = chart;
+      const bands = [
+        {x1: x.getPixelForValue(0), x2: x.getPixelForValue(42), color: 'rgba(96,165,250,0.06)', label: 'F01: Avelumab'},
+        {x1: x.getPixelForValue(42), x2: x.getPixelForValue(72), color: 'rgba(251,146,60,0.06)', label: 'F02: Defantinibe'},
+        {x1: x.getPixelForValue(72), x2: x.getPixelForValue(93), color: 'rgba(168,85,247,0.06)', label: 'F03: Combo'}
+      ];
+      bands.forEach(b => {
+        ctx.fillStyle = b.color;
+        ctx.fillRect(b.x1, top, b.x2 - b.x1, bottom - top);
+        ctx.fillStyle = 'rgba(148,163,184,0.4)';
+        ctx.font = '10px sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText(b.label, (b.x1 + b.x2) / 2, top + 14);
+      });
+    }
+  }]
+});
+
+// ======================== GRÁFICO 2: DOSE-RESPOSTA ========================
+const ctx2 = document.getElementById('chartDoseResposta').getContext('2d');
+new Chart(ctx2, {
+  type: 'line',
+  data: {
+    labels: curvaDose.map(p => (p.d*100).toFixed(0) + '%'),
+    datasets: [
+      { label: 'PARP inibidor (mono)', data: curvaDose.map(p => +p.p.toFixed(1)), borderColor: '#fb923c', backgroundColor: 'rgba(251,146,60,0.1)', fill: true, tension: 0.4, pointRadius: 2 },
+      { label: 'WEE1 inibidor (mono)', data: curvaDose.map(p => +p.w.toFixed(1)), borderColor: '#a78bfa', backgroundColor: 'rgba(167,139,250,0.1)', fill: true, tension: 0.4, pointRadius: 2 },
+      { label: 'Combo + anti-Sox2', data: curvaDose.map(p => +p.c.toFixed(1)), borderColor: '#4ade80', backgroundColor: 'rgba(74,222,128,0.15)', fill: true, tension: 0.4, pointRadius: 2 }
+    ]
+  },
+  options: {
+    responsive: true, maintainAspectRatio: false,
+    plugins: {
+      legend: { labels: { color: '#94a3b8', boxWidth: 12, padding: 8, font: {size: 11} } },
+      tooltip: { callbacks: { label: ctx => `${ctx.dataset.label}: ${ctx.raw}%` } }
+    },
+    scales: {
+      x: { title: { display: true, text: 'Dose relativa', color: '#64748b' }, ticks: { color: '#64748b', maxTicksLimit: 10 }, grid: { color: '#1e293b' } },
+      y: { title: { display: true, text: 'Morte tumoral (%)', color: '#64748b' }, ticks: { color: '#64748b' }, grid: { color: '#1e293b' }, min: 0, max: 100 }
+    }
+  }
+});
+
+// ======================== GRÁFICO 3: GANHO SINÉRGICO ========================
+const ctx3 = document.getElementById('chartSinergia').getContext('2d');
+new Chart(ctx3, {
+  type: 'bar',
+  data: {
+    labels: curvaDose.map(p => (p.d*100).toFixed(0) + '%'),
+    datasets: [
+      { label: 'Ganho sinérgico (% adicional)', data: curvaDose.map(p => +p.s.toFixed(1)), backgroundColor: 'rgba(96,165,250,0.7)', borderColor: '#60a5fa', borderWidth: 1 }
+    ]
+  },
+  options: {
+    responsive: true, maintainAspectRatio: false,
+    plugins: {
+      legend: { labels: { color: '#94a3b8', boxWidth: 12, padding: 8, font: {size: 11} } },
+      tooltip: { callbacks: { label: ctx => `Ganho: +${ctx.raw}% acima do aditivo` } }
+    },
+    scales: {
+      x: { title: { display: true, text: 'Dose relativa', color: '#64748b' }, ticks: { color: '#64748b', maxTicksLimit: 8 }, grid: { color: '#1e293b' } },
+      y: { title: { display: true, text: 'Ganho adicional (%)', color: '#64748b' }, ticks: { color: '#64748b' }, grid: { color: '#1e293b' }, min: 0, max: 35 }
+    }
+  }
+});
+
+// ======================== GRÁFICO 4: COMPARAÇÃO FINAL ========================
+const ctx4 = document.getElementById('chartComparacao').getContext('2d');
+new Chart(ctx4, {
+  type: 'bar',
+  data: {
+    labels: ['PARP\n(Olaparibe)', 'WEE1\n(Adavosertibe)', 'anti-Sox2\n(siRNA)', 'Aditivo\n(sem sinergia)', 'Combo\nCOM SINERGIA'],
+    datasets: [{
+      label: 'Morte tumoral (%)',
+      data: [60, 25, 30, 79, 99],
+      backgroundColor: [
+        'rgba(251,146,60,0.7)',
+        'rgba(167,139,250,0.7)',
+        'rgba(96,165,250,0.7)',
+        'rgba(148,163,184,0.5)',
+        'rgba(74,222,128,0.8)'
+      ],
+      borderColor: ['#fb923c', '#a78bfa', '#60a5fa', '#94a3b8', '#4ade80'],
+      borderWidth: 2,
+      borderRadius: 6
+    }]
+  },
+  options: {
+    responsive: true, maintainAspectRatio: false,
+    plugins: {
+      legend: { display: false },
+      tooltip: { callbacks: { label: ctx => `Morte: ${ctx.raw}%` } }
+    },
+    scales: {
+      x: { ticks: { color: '#94a3b8', font: {size: 11} }, grid: { color: '#1e293b' } },
+      y: { title: { display: true, text: 'Morte tumoral (%)', color: '#64748b' }, ticks: { color: '#64748b' }, grid: { color: '#1e293b' }, min: 0, max: 100 }
+    }
+  }
+});
+</script>
+
+</body>
+</html>

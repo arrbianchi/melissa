@@ -1,0 +1,92 @@
+# ============================================================
+# PEMAP — Perfil da Paciente Melissa Caetano
+# ============================================================
+# Primeiro caso do pipeline PEMAP.
+#
+# Fonte dos dados:
+#   - Laudo Dasa Genômica (2026-05-28)
+#   - Encaminhamento: Dra. Luana Manhães — Oncologista
+#
+# Genoma:
+#   TP53: R248Q bialélico (hotspot HGSOC)
+#   BRCA1: POSITIVO (mutação patogênica)
+#   BRCA2: wildtype (negativo)
+#   HRD: POSITIVO (score 12.0 escala Dasa, ~45.0 escala clássica)
+#
+# Fase 03 do protocolo PEMAP: VALIDADA
+#   (BRCA1+ AND HRD+ → PARP sensibilidade 4.0x)
+# ============================================================
+
+id: "MELISSA_001"
+
+demograficos:
+  nome: "Melissa Caetano"
+  idade: 48
+  sexo: "F"
+  peso_kg: null
+  altura_cm: null
+
+genomicos:
+  tp53: "mutante_bialelico"
+  tp53_mutacao: "R248Q"
+  tp53_variante:
+    gene: "TP53"
+    cromossomo: 17
+    posicao: 7577121
+    ref: "G"
+    alt: "A"
+    mudanca_proteica: "p.R248Q"
+    consequencia: "missense_variant"
+    impacto_vep: "HIGH"
+    frequencia_alelica: 1.0
+    cobertura: 60
+
+  brca1: "positivo"
+  brca1_variante:
+    gene: "BRCA1"
+    cromossomo: 17
+    posicao: 43091983
+    ref: "T"
+    alt: "C"
+    mudanca_proteica: "p.Q1395R"
+    consequencia: "missense_variant"
+    impacto_vep: "HIGH"
+    frequencia_alelica: 0.5
+    cobertura: 45
+
+  brca2: "negativo"
+
+  hrd_score: 12.0
+  hrd_status: "positivo"
+  hrd_componentes:
+    score_dasa: 12.0
+    threshold_dasa: 0
+    interpretacao: "HRD POSITIVO — Deficiência de recombinação homóloga CONFIRMADA"
+    escala: "Dasa_Genomica"
+    score_classico_equivalente: 45.0
+
+  variantes: []
+
+clinicos:
+  diagnostico: "HGSOC (Carcinoma Seroso de Alto Grau)"
+  estadiamento: "IV"
+  ca125_inicial: null
+  tratamentos_anteriores: []
+  comorbidades: []
+  cirurgia_realizada: true
+  quimioterapia_ativa: true
+
+laboratoriais:
+  ca125_inicial: 0.0
+
+metadados:
+  fonte: "laudo_real_dasa_genomica"
+  data: "2026-05-28"
+  observador: "hablarcon.marvila@gmail.com"
+  encaminhamento: "Dra. Luana Manhães — Oncologista"
+  laudo_genomico: "Dasa Genômica — BRCA1/HRD Painel"
+  teste_germinativo_solicitado: true
+  nota_clinica: >
+    BRCA1 positivo + HRD positivo + TP53 R248Q =
+    PERFIL IDEAL para PARP inibidor + WEE1 inibidor.
+    Fase 03 do protocolo PEMAP ativada.

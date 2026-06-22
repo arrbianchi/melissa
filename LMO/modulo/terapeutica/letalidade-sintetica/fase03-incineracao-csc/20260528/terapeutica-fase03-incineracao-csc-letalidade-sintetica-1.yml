@@ -1,0 +1,52 @@
+dominio: "pemap.etfactura.guaranicolaborativo"
+modulo: "terapeutica"
+construcao: "fase03-incineracao-csc"
+interação: 1
+observador: "hablarcon.marvila@gmail.com"
+premissas: |
+  - Fase 03: Incineração de células-tronco cancerígenas (CSCs) via letalidade sintética
+  - Duas frentes de ataque combinadas:
+    1. Nanopartículas lipídicas com siRNA anti-Sox2 (silenciamento do fator de pluripotência)
+    2. Inibidor WEE1 (Adavosertibe/AZD1775) — bloqueia checkpoint G2/M em TP53 mutante
+  - Mecanismo de letalidade sintética:
+    - TP53 mutante → checkpoint G1/S ausente
+    - WEE1 inibido → checkpoint G2/M ausente
+    - Célula entra em mitose sem reparo → morte por catástrofe mitótica
+  - A afinidade do Adavosertibe deve vir do Alpha Fold 3
+  - A sensibilidade a PARP depende do HRD score (vindo do Alpha Genome)
+  - Duração: 21 dias
+  - Nenhuma ação pode ser executada sem autorização explícita do observador
+  - Cada nova interação nesta construção deve incrementar o campo interação e gerar novo arquivo
+avaliacao: "Fase 03 implementada no orquestrador (simular_fase_03_incineracao_cscs) mas desabilitada (enabled: false). Nanopartículas anti-Sox2: design_nanoparticula_3d.stl e seq_sirna_sox2.fasta existem em terapeutica/ens_nano/alvejando_sox2/. Inibidor WEE1: adavosertibe_mk1775.py e wee1_p53_mutante.ipynb existem em terapeutica/letalidade_sintetica/wee1/. PARP: resposta_dose_olaparibe.csv e sinergia_niraparibe.py existem em terapeutica/letalidade_sintetica/parp/. Material promissor mas não integrado."
+analise:
+  - pergunta: "Observador, a letalidade sintética WEE1 + TP53 mutante já está validada em HGSOC?"
+    resposta: "Sim. É uma das estratégias mais promissoras para TP53 mutante. Adavosertibe (AZD1775) está em ensaios clínicos para HGSOC com resultados preliminares positivos."
+  - pergunta: "Devemos priorizar nanopartículas anti-Sox2 ou WEE1?"
+    resposta: "WEE1 é prioridade por ter mais dados clínicos. Nanopartículas anti-Sox2 são inovadoras mas requerem mais validação pré-clínica. Combinar ambas maximiza chance de eliminar CSCs."
+  - pergunta: "Os arquivos .stl (nanopartícula 3D) e .fasta (siRNA) devem ser usados como input para simulação?"
+    resposta: "O .fasta pode ser usado para design do siRNA. O .stl é para visualização/impressão 3D, não necessário para simulação computacional. Manter como documentação."
+  - pergunta: "O modelo de modelo murino (in_vivo/modelo_murino.py) deve ser integrado?"
+    resposta: "Não diretamente no pipeline PEMAP. É um recurso separado para validação experimental in vivo. Manter referência cruzada."
+síntese: |
+  ## Síntese — Interação 1: Fase 03 — Incineração de CSCs
+  ### Propósito
+  Eliminar células-tronco cancerígenas via letalidade sintética WEE1 + TP53 mutante + nanopartículas anti-Sox2.
+  ### Status: 🟡 PARCIAL (40%)
+  - Framework básico no orquestrador
+  - Material de referência existente (WEE1, PARP, nanopartículas)
+  - Desabilitado até Alpha Genome + Alpha Fold 3 estarem integrados
+  ### Pendências
+  - Integrar HRD score → sensibilidade PARP
+  - Integrar Kd do Adavosertibe (Alpha Fold 3) → dose
+  - Integrar modelo WEE1 + TP53 do wee1_p53_mutante.ipynb
+  - Modelar efeito de siRNA anti-Sox2
+  - Modelar sinergia PARP + WEE1
+  ### Comandos a Executar (após autorização)
+  1. Revisar e integrar wee1_p53_mutante.ipynb
+  2. Integrar PARP dados de resposta_dose_olaparibe.csv
+  3. Modelar siRNA anti-Sox2 como redução de Sox2 → perda de pluripotência
+  4. Ativar Fase 03 quando Alpha Genome + Alpha Fold 3 prontos
+  ### Observação
+  O status só será alterado quando o observador disser que mudou.
+  Nenhuma ação será tomada sem autorização explícita do observador.
+status: "início"

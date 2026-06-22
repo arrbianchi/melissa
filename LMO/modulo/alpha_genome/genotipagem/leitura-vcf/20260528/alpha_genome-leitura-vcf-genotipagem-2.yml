@@ -1,0 +1,41 @@
+dominio: "pemap.etfactura.guaranicolaborativo"
+modulo: "alpha_genome"
+construcao: "leitura-vcf"
+interação: 2
+observador: "hablarcon.marvila@gmail.com"
+premissas: |
+  - ⭐ INTERAÇÃO 2 — BIFURCAÇÃO POR LAUDO REAL (BRCA1 POSITIVO + HRD POSITIVO)
+  - O laudo Dasa Genômica (encaminhamento Dra. Luana Manhães) alterou o genótipo de Melissa
+  - BRCA1 mudou de "wildtype" (simulado) para "POSITIVO" (real)
+  - HRD mudou de "42.5 escala Telli" (simulado) para "POSITIVO +12.0 escala Dasa" (real)
+  - Isso valida a Fase 03 (Letalidade Sintética) como imperativo clínico
+  - PARP sensibilidade sobe de 2.0x para 4.0x (efeito composto BRCA1+HRD)
+  - O pipeline inteiro é impactado: Alpha Fold 3, Morpheus, Vivarium, Terapêutica
+  - Nenhuma ação pode ser executada sem autorização explícita do observador
+  - Cada nova interação nesta construção deve incrementar o campo interação e gerar novo arquivo
+avaliacao: "Código do leitor_vcf.py atualizado com GenotipoMelissa.dados_reais_melissa(). adapter_vivarium.py atualizado com PARP sens 4.0x. adapter_alphafold_morpheus.py criado com priorização de docking. Laudo JSON criado em dados/brutos/laudo_melissa/. Ticket TICKET-001 gerado. Fase 03 YAML ainda pendente de atualização (aguardando autorização)."
+analise:
+  - pergunta: "Observador, qual o impacto da bifurcação BRCA1+HRD no pipeline?"
+    resposta: "A Fase 03 (Letalidade Sintética) deixa de ser experimental e se torna o imperativo clínico. PARP sensibilidade 4.0x (vs 2.0x anterior). Olaparibe e Niraparibe se tornam as drogas prioritárias para docking no Alpha Fold 3."
+  - pergunta: "O adapter_vivarium.py foi atualizado corretamente?"
+    resposta: "Sim. Nova lógica de PARP sensibilidade: BRCA1+HRD = 4.0x (composto), BRCA1 ou HRD isolado = 2.0x, nenhum = 1.0x. Fase 03 validada como prioritária."
+  - pergunta: "O que ainda precisa ser atualizado manualmente?"
+    resposta: "config/parametros_gemeo_digital.yaml: fase_03_incineracao.enabled = true. Além disso, o Alpha Fold 3 parser precisa ser implementado com foco em PARP inibidores (Olaparibe, Niraparibe)."
+síntese: |
+  ## Síntese — Interação 2: Bifurcação por Laudo Real (BRCA1 + HRD)
+  ### Contexto
+  O laudo Dasa Genômica chegou. BRCA1 POSITIVO + HRD POSITIVO. O genótipo simulado foi substituído pelo real.
+  ### O que mudou
+  1. **GenotipoMelissa**: método dados_reais_melissa() → BRCA1 mutante, HRD positivo
+  2. **adapter_vivarium**: PARP sens 4.0x (↑↑), Fase 03 validada
+  3. **adapter_alphafold_morpheus**: Prioridade #1 = Olaparibe ↔ BRCA1
+  4. **Laudo JSON**: lm_melissa.json com dados estruturados
+  5. **Ticket TICKET-001**: Acompanhamento da bifurcação
+  ### Próximos passos (após autorização)
+  1. Ativar Fase 03 no YAML (enabled: true)
+  2. Implementar parser Alpha Fold 3 (foco PARP)
+  3. Integrar modelo WEE1 + PARP do wee1_p53_mutante.ipynb
+  ### Observação
+  O status só será alterado quando o observador disser que mudou.
+  Nenhuma ação será tomada sem autorização explícita do observador.
+status: "meio"

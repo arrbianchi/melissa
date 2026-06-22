@@ -1,0 +1,89 @@
+# ============================================================
+# PEMAP — Template de Perfil de Paciente
+# ============================================================
+# Copie este arquivo e preencha com os dados do paciente.
+# Use 'pemap init' para criar uma cópia automaticamente.
+#
+# Campos marcados como 'null' são opcionais.
+# Campos marcados com comentários '# OBRIGATÓRIO' devem ser preenchidos.
+# ============================================================
+
+# Identificação única do paciente (use UUID ou código anônimo)
+id: "paciente-000"
+
+# ---- Dados Demográficos ----
+demograficos:
+  nome: null  # Opcional (privacidade). Ex: "João Silva"
+  idade: 0  # OBRIGATÓRIO — idade em anos
+  sexo: "F"  # "F" (feminino) ou "M" (masculino)
+  peso_kg: null  # Opcional. Ex: 70.5
+  altura_cm: null  # Opcional. Ex: 165.0
+
+# ---- Dados Genômicos ----
+genomicos:
+  # TP53 — status de mutação
+  # Valores: "sem_mutacao", "mutante_bialelico", "mutante_heterozigoto"
+  tp53: "sem_mutacao"
+  tp53_mutacao: null  # Ex: "R248Q", "R175H"
+  # TP53 variante (opcional — preencher se VCF disponível)
+  # tp53_variante:
+  #   gene: "TP53"
+  #   cromossomo: 17
+  #   posicao: 7577121
+  #   ref: "G"
+  #   alt: "A"
+  #   mudanca_proteica: "p.R248Q"
+  #   consequencia: "missense_variant"
+  #   impacto_vep: "HIGH"
+  #   frequencia_alelica: 1.0
+  #   cobertura: 60
+
+  # BRCA1/BRCA2 — status de mutação
+  # Valores: "negativo", "positivo"
+  brca1: "negativo"
+  brca2: "negativo"
+  # BRCA1 variante (opcional)
+  # brca1_variante:
+  #   gene: "BRCA1"
+  #   cromossomo: 17
+  #   posicao: 43091983
+  #   ref: "T"
+  #   alt: "C"
+  #   mudanca_proteica: "p.Q1395R"
+  #   consequencia: "missense_variant"
+  #   impacto_vep: "HIGH"
+  #   frequencia_alelica: 0.5
+  #   cobertura: 45
+
+  # HRD — Homologous Recombination Deficiency
+  hrd_score: 0.0  # Score numérico (0-100, escala clássica)
+  hrd_status: "negativo"  # "negativo" ou "positivo"
+  hrd_componentes: {}  # Detalhes opcionais do score HRD
+
+  # Variantes adicionais (lista vazia por padrão)
+  variantes: []
+
+# ---- Dados Clínicos ----
+clinicos:
+  diagnostico: "HGSOC"  # Diagnóstico principal
+  estadiamento: null  # Ex: "IV", "IIIC"
+  ca125_inicial: null  # CA-125 em U/mL
+  tratamentos_anteriores: []  # Ex: ["carboplatina", "paclitaxel"]
+  comorbidades: []  # Ex: ["diabetes", "hipertensao"]
+  cirurgia_realizada: false
+  quimioterapia_ativa: false
+
+# ---- Dados Laboratoriais ----
+# Campo livre para resultados de laboratório relevantes
+laboratoriais: {}
+  # Exemplos:
+  # ca125_inicial: 350.0
+  # cea: 5.2
+  # he4: 120.0
+
+# ---- Metadados ----
+metadados:
+  fonte: "template_pemap"
+  # data: "2026-01-01"
+  # observador: "email@exemplo.com"
+  # encaminhamento: "Dr. Example — Oncologista"

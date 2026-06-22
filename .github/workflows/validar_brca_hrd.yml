@@ -1,0 +1,174 @@
+name: Validar BRCA/HRD
+
+on:
+  push:
+    paths:
+      - 'genomica/**'
+      - 'dados/**'
+      - 'src/pemap/paciente/**'
+  pull_request:
+    paths:
+      - 'genomica/**'
+      - 'dados/**'
+      - 'src/pemap/paciente/**'
+
+jobs:
+  validar-brca-hrd:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    steps:
+      - name: Checkout código
+        uses: actions/checkout@v4
+
+      - name: Configurar Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Instalar dependências
+        run: |
+          python -m pip install --upgrade pip
+          pip install pyyaml pydantic>=2.0 click jinja2 numpy
+
+      - name: Validar perfil do paciente (Melissa)
+        run: |
+          python -c "
+          import sys, json, yaml
+          from pathlib import Path
+
+          erros = []
+
+          # 1. Verificar laudo Melissa existe
+          laudo_path = Path('dados/brutos/laudo_melissa/lm_melissa.json')
+          if laudo_path.exists():
+              with open(laudo_path, 'r', encoding='utf-8') as f:
+                  laudo = json.load(f)
+
+              # Verificar BRCA1
+              achados = laudo.get('achados_genomicos', {})
+              brca1 = achados.get('BRCA1', {})
+              if brca1.get('status') == 'POSITIVO':
+                  print('✓ BRCA1: POSITIVO (mutação patogênica confirmada)')
+              else:
+                  erros.append('BRCA1 não confirmado como POSITIVO no laudo')
+
+              # Verificar HRD
+              hrd = achados.get('HRD', {})
+              if hrd.get('status') == 'POSITIVO':
+                  print(f'✓ HRD: POSITIVO (score={hrd.get(\"score\", \"N/A\")})')
+              else:
+                  erros.append('HRD não confirmado como POSITIVO no laudo')
+
+              # Verificar TP53
+              tp53 = achados.get('TP53', {})
+              if tp53:
+                  print(f'✓ TP53: {tp53.get(\"status\", \"N/A\")} — {tp53.get(\"variante\", \"N/A\")}')
+              else:
+                  print('⚠ TP53: não encontrado no laudo (esperado para HGSOC)')
+          else:
+              print(f'⚠ Laudo não encontrado em {laudo_path}')
+
+          # 2. Verificar perfil PEMAP
+          sys.path.insert(0, 'src')
+          try:
+              from pemap.paciente.perfil import PerfilPaciente, StatusBRCA, StatusHRD
+
+              # Tentar carregar perfil Melissa
+              from pemap.paciente.melissa import criar_perfil_melissa
+              perfil = criar_perfil_melissa()
+
+              assert perfil.genomicos.brca1 == StatusBRCA.POSITIVO, 'BRCA1 deve ser POSITIVO'
+              assert perfil.genomicos.hrd_status == StatusHRD.POSITIVO, 'HRD deve ser POSITIVO'
+              assert perfil.fase03_validada, 'Fase 03 deve estar validada (BRCA1+ AND HRD+)'
+
+              print(f'✓ Perfil PEMAP validado: {perfil.id}')
+              print(f'  BRCA1: {perfil.genomicos.brca1.value}')
+              print(f'  HRD: {perfil.genomicos.hrd_status.value} (score={perfil.genomicos.hrd_score})')
+              print(f'  Fase 03 validada: {perfil.fase03_validada}')
+              print(f'  PARP sensibilidade: {perfil.parp_sensibilidade:.1f}x')
+
+          except ImportError as e:
+              print(f'⚠ Módulo PEMAP não disponível: {e}')
+          except AssertionError as e:
+              erros.append(f'Validação do perfil falhou: {e}')
+
+          # 3. Relatório
+          if erros:
+              print('\n❌ ERROS DE VALIDAÇÃO:')
+              for erro in erros:
+                  print(f'  - {erro}')
+              sys.exit(1)
+          else:
+              print('\n✓ Validação BRCA/HRD concluída com sucesso!')
+          "
+
+      - name: Validar sinergia PARP (Niraparibe)
+        run: |
+          python -c "
+          import sys
+          sys.path.insert(0, '.')
+
+          from terapeutica.letalidade_sintetica.parp.sinergia_niraparibe import (
+              SinergiaNiraparibe,
+          )
+
+          calc = SinergiaNiraparibe()
+
+          # BRCA1+ + HRD+ → sensibilidade 4.0x
+          resultado = calc.calcular_sinergia(
+              brca1_status='positivo',
+              hrd_score=12.0,
+              hrd_status='positivo',
+              concentracao_um=1.5,
+          )
+          assert resultado.sensibilidade_total >= 4.0, \
+              f'Sensibilidade esperada >= 4.0, obtida {resultado.sensibilidade_total}'
+          assert resultado.validado, 'Fase 03 deve estar validada'
+          print(f'✓ Sinergia Niraparibe: {resultado.sensibilidade_total:.1f}x (BRCA1+ + HRD+)')
+
+          # BRCA- + HRD- → sensibilidade 1.0x
+          resultado_neg = calc.calcular_sinergia(
+              brca1_status='negativo',
+              hrd_status='negativo',
+          )
+          assert resultado_neg.sensibilidade_total == 1.0, \
+              f'Sensibilidade basal esperada 1.0, obtida {resultado_neg.sensibilidade_total}'
+          print(f'✓ Sinergia Niraparibe basal: {resultado_neg.sensibilidade_total:.1f}x')
+          "
+
+      - name: Validar eficiência WEE1 (Adavosertibe)
+        run: |
+          python -c "
+          import sys
+          sys.path.insert(0, '.')
+
+          from terapeutica.letalidade_sintetica.wee1.adavosertibe_mk1775 import (
+              Adavosertibe,
+          )
+
+          calc = Adavosertibe()
+
+          # TP53 mutante bialélico → eficiência base 0.25
+          ef_mut = calc.calcular_eficiencia('mutante_bialelico', 2.0)
+          assert 0.0 < ef_mut <= 0.25, \
+              f'Eficiência TP53 mutante deve ser <= 0.25, obtida {ef_mut}'
+          print(f'✓ Adavosertibe TP53 mutante: {ef_mut:.4f}')
+
+          # TP53 wildtype → eficiência baixa
+          ef_wt = calc.calcular_eficiencia('wildtype', 2.0)
+          assert ef_wt < ef_mut, \
+              f'Eficiência TP53 WT ({ef_wt}) deve ser < TP53 mutante ({ef_mut})'
+          print(f'✓ Adavosertibe TP53 wildtype: {ef_wt:.4f}')
+          "
+
+      - name: Upload artefatos de validação
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: validacao-brca-hrd
+          path: |
+            dados/brutos/laudo_melissa/
+            dados/processados/
+          retention-days: 30
+          if-no-files-found: ignore

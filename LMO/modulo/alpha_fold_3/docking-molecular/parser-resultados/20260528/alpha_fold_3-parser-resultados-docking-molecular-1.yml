@@ -1,0 +1,51 @@
+dominio: "pemap.etfactura.guaranicolaborativo"
+modulo: "alpha_fold_3"
+construcao: "parser-resultados"
+interação: 1
+observador: "hablarcon.marvila@gmail.com"
+premissas: |
+  - Alpha Fold 3 valida a afinidade droga-alvo para o genótipo específico de Melissa (TP53 R248Q)
+  - Sem Alpha Fold 3, as doses e eficácias no Gêmeo Digital são genéricas
+  - Deve ler formatos de saída do AlphaFold 3 (JSON com resultados de docking, opcionalmente PDB)
+  - As drogas a docking: Avelumab (anti-PD-L1), Defantinibe (FAK inibidor), Adavosertibe (WEE1), Olaparibe/Niraparibe (PARP)
+  - Deve extrair: Kd (dissociação), Ki (inibição), IC50, energia livre de ligação (ΔG), meia-vida (t½)
+  - Nenhuma ação pode ser executada sem autorização explícita do observador
+  - Cada nova interação nesta construção deve incrementar o campo interação e gerar novo arquivo
+avaliacao: "Diretório simulacao/alpha_fold_3/ existe com subpastas docagem/, droga_proteina/. Arquivos PDB (inibidor_parp.pdb, inibidor_wee1.pdb) existem como placeholders. executar_docagem_af3.sh é placeholder vazio. parser_alphafold.py não foi criado. Classe ParâmetroDrogaValidado existe conceitualmente em exemplo_integracao_completa.py como simulação."
+analise:
+  - pergunta: "Observador, devemos integrar com a API do AlphaFold 3 server ou trabalhar com resultados offline?"
+    resposta: "Trabalhar com resultados offline (JSON/PDB locais). A API do AlphaFold 3 server pode ser integrada posteriormente como Script de execução."
+  - pergunta: "As afinidades de docking apresentadas no exemplo_integracao_completa.py (Avelumab Kd=0.002 μM) são realistas?"
+    resposta: "Sim, são valores biologicamente plausíveis baseados em literatura. Avelumab tem alta afinidade por PD-L1 (Kd na ordem de pM a nM). Devem ser validados com docking real posteriormente."
+  - pergunta: "Qual o formato esperado do JSON de resultados?"
+    resposta: "Formato com campos: droga, alvo, estrutura_alvo (PDB ID), kd_um, ic50_um, t_half_h, clearance, mecanismo. Compatível com a classe ParâmetroDrogaValidado."
+  - pergunta: "Além das 3 drogas principais, devemos incluir algo mais?"
+    resposta: "Sim. Incluir Olaparibe e Niraparibe (PARP inibidores) para Fase 03 de letalidade sintética, especialmente com HRD score elevado."
+síntese: |
+  ## Síntese — Interação 1: Parser de Resultados Alpha Fold 3
+  ### Propósito
+  Implementar parser que converte resultados de docking molecular em parâmetros utilizáveis pelo Gêmeo Digital.
+  ### Estrutura de Implementação
+  1. **parser_alphafold.py**: 
+     - Função ler_json_alphafold(json_path) → dict de afinidades
+     - Função ler_pdb_alphafold(pdb_path) → estruturas 3D (ancillary)
+  2. **ParametroDrogaValidado**: Classe encapsuladora
+     - nome, alvo, kd_um, ki_um, ic50_um, t_half_h, clearance
+     - Método estático: das_alphafold_json()
+     - Método: para_vivarium() → parâmetros de dose
+     - Método: para_morpheus() → eficácia FAK
+  ### Dados Esperados (Simulados)
+  - Avelumab: Kd=0.002μM, IC50=0.010μM, t½=20h
+  - Defantinibe: Kd=0.015μM, IC50=0.025μM, t½=12h
+  - Adavosertibe: Kd=0.012μM, IC50=0.035μM, t½=5h
+  - Olaparibe: Kd=0.008μM (estimado), t½=8h
+  - Niraparibe: Kd=0.005μM (estimado), t½=36h
+  ### Comandos a Executar (após autorização)
+  1. Criar simulacao/alpha_fold_3/parser_alphafold.py
+  2. Criar simulacao/alpha_fold_3/parametro_droga.py com classe ParametroDrogaValidado
+  3. Criar resultados simulados em simulacao/alpha_fold_3/resultados/drogas.json
+  4. Criar adapter_gemeo_digital.py
+  ### Observação
+  O status só será alterado quando o observador disser que mudou.
+  Nenhuma ação será tomada sem autorização explícita do observador.
+status: "início"

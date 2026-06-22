@@ -1,0 +1,38 @@
+dominio: "pemap.etfactura.guaranicolaborativo"
+modulo: "alpha_genome"
+construcao: "escore-hrd"
+interação: 1
+observador: "hablarcon.marvila@gmail.com"
+premissas: |
+  - O escore HRD (deficiência de recombinação homóloga) é crítico para determinar sensibilidade a PARP inibidores
+  - HRD > 40 indica deficiência de reparo homólogo → PARP sensibilidade 2.0-3.0x
+  - A calculadora HRD existe como RMarkdown em genomica/verificacao_brca_hrd/pontuacao_hrd/calculadora_hrd.Rmd
+  - Painéis BRCA1 (.bed) e BRCA2 (.bed) existem em diretórios próprios
+  - Nenhuma ação pode ser executada sem autorização explícita do observador
+  - Cada nova interação nesta construção deve incrementar o campo interação e gerar novo arquivo
+avaliacao: "Diretórios de verificação BRCA/HRD existem com arquivos .bed (painéis de captura) e calculadora_hrd.Rmd. Nenhum código de processamento implementado ainda. A calculadora HRD é em RMarkdown, requer decisão de conversão para Python ou execução via rpy2."
+analise:
+  - pergunta: "Observador, devemos converter o RMarkdown para Python ou executá-lo via subprocess/R?"
+    resposta: "Converter para Python com numpy/pandas para integração direta no pipeline. Manter RMarkdown original como referência e documentação."
+  - pergunta: "O HRD score deve ser calculado pelo leitor_vcf.py ou em módulo separado?"
+    resposta: "Módulo separado. O leitor_vcf.py extrai as variantes, o modulo hrd_score.py calcula o escore baseado nas assinaturas genômicas."
+  - pergunta: "Quais componentes do HRD são necessários?"
+    resposta: "LST (Large-scale State Transitions), TAI (Telomeric Allelic Imbalance), LOH (Loss of Heterozygosity). A soma dos três componentes forma o HRD score."
+síntese: |
+  ## Síntese — Interação 1: Escore HRD
+  ### Propósito
+  Calcular o escore de deficiência de recombinação homóloga a partir dos dados genômicos.
+  ### Estrutura de Implementação
+  1. **hrd_score.py**: Implementar cálculo de LST, TAI, LOH
+     - Usar painéis BRCA1.bed e BRCA2.bed como referência
+     - Calcular score composto (LST + TAI + LOH)
+     - Threshold: HRD ≥ 42 → PARP sensível
+  2. **adapter_terapeutica.py**: Converte HRD score → recomendação PARP
+  ### Comandos a Executar (após autorização)
+  1. Criar genomica/verificacao_brca_hrd/pontuacao_hrd/hrd_score.py
+  2. Testar com HRD score simulado (42.5)
+  3. Integrar com adapter para Fase 03
+  ### Observação
+  O status só será alterado quando o observador disser que mudou.
+  Nenhuma ação será tomada sem autorização explícita do observador.
+status: "início"

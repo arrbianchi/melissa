@@ -1,0 +1,46 @@
+dominio: "pemap.etfactura.guaranicolaborativo"
+modulo: "morpheus"
+construcao: "rigidez-matriz"
+interação: 1
+observador: "hablarcon.marvila@gmail.com"
+premissas: |
+  - Morpheus modela a rigidez da matriz extracelular (ECM) e fibroblastos associados a câncer (CAFs)
+  - Implementa 9 variáveis de estado: rigidez (kPa), CAFs, colágeno I, MMP2, MMP9, TIMP1, TIMP2, TGF-β, PDGF
+  - CAFs sintetizam colágeno em resposta a TGF-β, aumentando rigidez
+  - MMPs degradam colágeno; TIMPs inibem MMPs
+  - FAK inibidores (defantinibe) podem ser ativados via método ativar_inibidor_fak()
+  - Feedback positivo: rigidez → ativa fibroblastos → produzem TGF-β → mais colágeno
+  - O modelo está completo, testado e funcional
+  - Nenhuma ação pode ser executada sem autorização explícita do observador
+  - Cada nova interação nesta construção deve incrementar o campo interação e gerar novo arquivo
+avaliacao: "Código 100% implementado em simulacao/gemeo_digital/morpheus/morpheus.py. Classe Morpheus estende OsciladorBiologicoBase. 9 variáveis de estado. ODE solver RK45. Métodos: ativar_inibidor_fak(), obter_resumo_estado(). Parâmetros vêm de config/parametros_gemeo_digital.yaml. Testes validados em teste_gemeo_digital.py (8/8)."
+analise:
+  - pergunta: "Observador, o Morpheus atualmente usa parâmetros genéricos do YAML. Devemos permitir override via Alpha Fold 3?"
+    resposta: "Sim. O adapter do Alpha Fold 3 deve poder sobrescrever k_morte_caf_fak e concentracao_fak baseado no Ki do defantinibe."
+  - pergunta: "A retroalimentação TGF-β entre Morpheus e Vivarium já está implementada?"
+    resposta: "Parcialmente. Cada modelo calcula seu próprio TGF-β, mas não há acoplamento direto. O orquestrador simula ambos sequencialmente a cada passo, o que cria acoplamento indireto via estado compartilhado."
+  - pergunta: "A rigidez inicial (0.5 * basal + 0.5 * tumor) é realista para HGSOC?"
+    resposta: "Sim. HGSOC tipicamente apresenta rigidez entre 15-25 kPa. O valor inicial de ~13 kPa é representativo do microambiente tumoral antes da terapia."
+  - pergunta: "Podemos adicionar heterogeneidade espacial ao Morpheus?"
+    resposta: "Futuramente sim (grid 2D/3D). Por enquanto o modelo é 0D (well-mixed), o que é suficiente para predições de dinâmica temporal de rigidez."
+síntese: |
+  ## Síntese — Interação 1: Morpheus — Rigidez da Matriz ECM
+  ### Propósito
+  Simular a evolução temporal da rigidez da matriz extracelular e dinâmica de CAFs no microambiente tumoral de HGSOC.
+  ### Status: ✅ COMPLETO (90%)
+  - Modelo matemático implementado e testado
+  - 9 variáveis de estado com ODE acopladas
+  - Feedback CAF ↔ TGF-β ↔ Colágeno ↔ Rigidez
+  - FAK inibidor como intervenção terapêutica (Fase 02)
+  ### Pendências
+  - Integração formal com Alpha Fold 3 (Ki → k_morte_caf_fak)
+  - Acoplamento bidirecional explícito com Vivarium
+  - Validação com dados clínicos reais de Melissa
+  ### Comandos a Executar (após autorização)
+  1. Criar adapter_alphafold_morpheus.py para override de parâmetros
+  2. Implementar acoplamento TGF-β bidirecional
+  3. Criar testes de integração Morpheus ↔ Vivarium
+  ### Observação
+  O status só será alterado quando o observador disser que mudou.
+  Nenhuma ação será tomada sem autorização explícita do observador.
+status: "meio"

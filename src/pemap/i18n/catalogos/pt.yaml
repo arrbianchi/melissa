@@ -1,0 +1,80 @@
+# PEMAP - Catálogo de Tradução (Português)
+# ===========================================
+
+pipeline:
+  iniciando: "Iniciando pipeline PEMAP..."
+  modulo_concluido: "Módulo {modulo} concluído em {tempo}s"
+  pipeline_concluido: "Pipeline concluído com sucesso em {tempo_total}s"
+  pipeline_falhou: "Pipeline falhou no módulo {modulo}"
+  modulo_pulado: "Módulo {modulo} pulado: dependência não satisfeita"
+  executando_modulo: "Executando módulo: {modulo}"
+  validando_dag: "Validando grafo de dependências..."
+  dag_valido: "Grafo de dependências válido"
+  ciclo_detectado: "Ciclo detectado: {ciclo}"
+
+modulos:
+  genomica: "Genômica (Alpha Genome)"
+  alphafold: "Modelagem Atômica (AlphaFold 3)"
+  morpheus: "Mecanobiologia (Morpheus)"
+  vivarium: "Microambiente Tumoral (Vivarium)"
+  terapeutica: "Protocolo Terapêutico"
+
+relatorio:
+  titulo: "Relatório de Análise Oncológica - PEMAP"
+  paciente: "Paciente"
+  id: "Identificação"
+  idade: "Idade"
+  diagnostico: "Diagnóstico"
+  estadiamento: "Estadiamento"
+  genoma: "Perfil Genômico"
+  tp53: "TP53"
+  brca1: "BRCA1"
+  brca2: "BRCA2"
+  hrd: "HRD"
+  parp_sensibilidade: "Sensibilidade ao PARP"
+  pdl1: "Expressão PD-L1"
+  recomendacao: "Recomendação Terapêutica"
+  fase: "Fase"
+  duracao: "Duração"
+  drogas: "Drogas"
+  resultado: "Resultado"
+  massa_tumoral_final: "Massa Tumoral Final"
+  reducao_percentual: "Redução Percentual"
+  status: "Status"
+  concluido: "Concluído"
+  pendente: "Pendente"
+  falhou: "Falhou"
+
+fases:
+  fase_01:
+    nome: "Fase 01: Desmascaramento Imune"
+    descricao: "Inibição de checkpoint imune (anti-PD-L1) para revelar células tumorais"
+    droga: "Avelumab (anti-PD-L1)"
+    duracao: "42 dias"
+  fase_02:
+    nome: "Fase 02: Destruição Estromal"
+    descricao: "Inibição FAK para colapsar a matriz extracelular rígida"
+    droga: "Defantinibe (inibidor FAK)"
+    duracao: "30 dias"
+  fase_03:
+    nome: "Fase 03: Incineração de CSCs"
+    descricao: "Letalidade sintética via PARP + WEE1 + anti-Sox2"
+    drogas: "Olaparibe + Adavosertibe + siRNA-Sox2"
+    duracao: "21 dias"
+    validada: "VALIDADA - BRCA1+ e HRD+ confirmados"
+
+cli:
+  bem_vindo: "PEMAP - Pipeline de Análise Oncológica"
+  erro_paciente_nao_encontrado: "Arquivo de paciente não encontrado: {caminho}"
+  erro_validacao: "Erro de validação: {erro}"
+  paciente_valido: "Dados do paciente validados com sucesso"
+  template_criado: "Template criado em: {caminho}"
+  sem_resultados: "Nenhum resultado encontrado. Execute 'pemap run' primeiro."
+  idioma: "Idioma"
+  formato: "Formato"
+  saida: "Saída"
+
+status_lmo:
+  inicio: "início"
+  meio: "meio"
+  completude: "completude"

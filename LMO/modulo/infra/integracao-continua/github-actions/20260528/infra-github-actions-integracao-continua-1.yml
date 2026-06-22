@@ -1,0 +1,37 @@
+dominio: "pemap.etfactura.guaranicolaborativo"
+modulo: "infra"
+construcao: "github-actions"
+interação: 1
+observador: "hablarcon.marvila@gmail.com"
+premissas: |
+  - GitHub Actions configurados para automação de pipelines
+  - Workflow existente: executar_alpha_genoma.yml (executa pipeline genômico)
+  - Workflow existente: validar_brca_hrd.yml (valida BRCA/HRD)
+  - Os workflows devem ser expandidos para cobrir todo o pipeline PEMAP
+  - Testes automatizados devem rodar a cada push
+  - Nenhuma ação pode ser executada sem autorização explícita do observador
+  - Cada nova interação nesta construção deve incrementar o campo interação e gerar novo arquivo
+avaliacao: "Dois workflows existentes em .github/workflows/. executar_alpha_genoma.yml e validar_brca_hrd.yml. Ambos são placeholders básicos. Nenhum workflow de integração contínua para Gêmeo Digital, Morpheus, Vivarium ou pipeline completo."
+analise:
+  - pergunta: "Observador, devemos criar workflows para cada módulo ou um workflow unificado?"
+    resposta: "Workflows separados para cada módulo (paralelizáveis) + um workflow de integração que roda todos sequencialmente."
+  - pergunta: "Os testes atuais (teste_gemeo_digital.py) devem rodar no CI?"
+    resposta: "Sim. Devem ser adicionados como job no CI. Sugiro: CI de testes (push) e CI de integração (manual ou agendado)."
+síntese: |
+  ## Síntese — Interação 1: GitHub Actions
+  ### Propósito
+  Automatizar execução de testes e pipelines via CI/CD.
+  ### Status: 🟡 PARCIAL (20%)
+  - Workflows existem mas são placeholders
+  ### Pendências
+  - Workflow para Morpheus + Vivarium (testes)
+  - Workflow para Alpha Genome (quando implementado)
+  - Workflow para Alpha Fold 3 (quando implementado)
+  - Workflow de integração completa
+  ### Comandos a Executar (após autorização)
+  1. Criar workflow para teste_gemeo_digital.py
+  2. Expandir workflows existentes com steps reais
+  ### Observação
+  O status só será alterado quando o observador disser que mudou.
+  Nenhuma ação será tomada sem autorização explícita do observador.
+status: "início"

@@ -1,0 +1,50 @@
+dominio: "pemap.etfactura.guaranicolaborativo"
+modulo: "alpha_genome"
+construcao: "leitura-vcf"
+interação: 1
+observador: "hablarcon.marvila@gmail.com"
+premissas: |
+  - É a fundação do pipeline — sem genótipo, nenhuma simulação downstream pode ser calibrada
+  - Deve ler arquivos VCF/BCF de sequenciamento (WGS 30-60x) de Melissa Caetano
+  - Extrair mutações TP53 (posição, nucleotídeos ref/alt, consequência proteica, impacto VEP)
+  - Extrair status BRCA1/BRCA2 (mutante ou wildtype)
+  - Identificar variantes em genes críticos: KRAS, NF1, PTEN, RB1, CDK12
+  - Chamador SNV em resolucao_base_unica/chamador_snv.py deve ser implementado
+  - Nenhuma ação pode ser executada sem autorização explícita do observador
+  - Cada nova interação nesta construção deve incrementar o campo interação e gerar novo arquivo
+avaliacao: "Diretório genomica/alpha_genoma/ existe com estrutura de pastas. leitor_vcf.py é apenas placeholder vazio. chamador_snv.py é placeholder vazio. Nenhum código funcional implementado ainda. Dados simulados de Melissa (TP53 R248Q, BRCA WT, HRD 42.5) estão definidos em exemplo_integracao_completa.py."
+analise:
+  - pergunta: "Observador, devemos usar pysam, cyvcf2 ou parsing manual para ler o VCF?"
+    resposta: "Usar pysam para compatibilidade com formato VCF/BCF padrão. cyvcf2 como alternativa se performance for crítica."
+  - pergunta: "O output deve ser um dict Python ou um arquivo JSON intermediário?"
+    resposta: "Ambos. Classe GenotipoMelissa em Python para uso interno e exportar para melissa_genoma.json para interoperabilidade."
+  - pergunta: "Precisamos implementar o chamador SNV (chamador_snv.py) ou apenas parsear VCF já chamado?"
+    resposta: "Apenas parsear VCF já chamado. O chamador SNV seria necessário se estivéssemos trabalhando com BAM/FASTQ brutos, o que não é o caso."
+  - pergunta: "Qual o formato do adapter para Vivarium?"
+    resposta: "Adapter_vivarium.py deve converter o dict GenotipoMelissa em parâmetros: TP53 mutante → PD-L1 = 85%; BRCA WT → PARP sensibilidade 1.0x; HRD > 40 → PARP sensibilidade 2.0x."
+síntese: |
+  ## Síntese — Interação 1: Leitura de VCF (Alpha Genome)
+  ### Propósito
+  Implementar o parser de VCF que alimenta todo o pipeline downstream.
+  ### Estrutura de Implementação
+  1. **leitor_vcf.py**: Função ler_vcf(caminho) → GenotipoMelissa
+     - Parse TP53 (chr17:7577121 G>A, p.R248Q)
+     - Parse BRCA1/2 (wildtype ou mutante)
+     - Identificar variantes de alto impacto
+     - Calcular/extrair HRD score
+  2. **GenotipoMelissa**: Classe com atributos tp53_mutacao, brca1_status, brca2_status, hrd_score, lista_variantes
+  3. **adapter_vivarium.py**: Converte GenotipoMelissa → parâmetros Vivarium
+  ### Dados Esperados (Simulados para Melissa)
+  - TP53: p.R248Q (bialélico, missense, impacto HIGH)
+  - BRCA1: wildtype
+  - BRCA2: wildtype
+  - HRD: 42.5 (moderado-alto)
+  ### Comandos a Executar (após autorização)
+  1. Criar genomica/alpha_genoma/leitor_vcf.py com parser funcional
+  2. Criar classe GenotipoMelissa em genomica/alpha_genoma/genotipo_melissa.py
+  3. Criar adapter_vivarium.py
+  4. Testar com dados simulados
+  ### Observação
+  O status só será alterado quando o observador disser que mudou.
+  Nenhuma ação será tomada sem autorização explícita do observador.
+status: "início"

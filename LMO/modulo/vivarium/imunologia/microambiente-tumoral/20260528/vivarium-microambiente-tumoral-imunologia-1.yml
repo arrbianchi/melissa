@@ -1,0 +1,45 @@
+dominio: "pemap.etfactura.guaranicolaborativo"
+modulo: "vivarium"
+construcao: "microambiente-tumoral"
+interação: 1
+observador: "hablarcon.marvila@gmail.com"
+premissas: |
+  - Vivarium modela o microambiente tumoral incluindo fluxo metabólico, acidificação e evasão imune
+  - Implementa 11 variáveis de estado: glicose, glutamina, lactato, amônia, pH, PD-L1, CD8+, Tregs, IL-10, TGF-β, IFN-γ
+  - Checkpoint inhibitors (anti-PD-L1) podem ser ativados via método ativar_checkpoint_inhibitor()
+  - O modelo deve receber calibração genômica: TP53 mutante → PD-L1 = 85%
+  - O modelo deve receber calibração farmacocinética: Kd da droga → dose otimizada
+  - Nenhuma ação pode ser executada sem autorização explícita do observador
+  - Cada nova interação nesta construção deve incrementar o campo interação e gerar novo arquivo
+avaliacao: "Código 100% implementado em simulacao/gemeo_digital/vivarium/vivarium.py. Classe Vivarium estende OsciladorBiologicoBase. 11 variáveis de estado. ODE solver RK45. Métodos: ativar_checkpoint_inhibitor(), desativar_checkpoint_inhibitor(), obter_resumo_estado(). Testes validados em teste_gemeo_digital.py (8/8). Parâmetros vêm de config/parametros_gemeo_digital.yaml."
+analise:
+  - pergunta: "Observador, o PD-L1 está fixo em 85% no estado inicial. O adapter do Alpha Genome deve sobrescrever este valor?"
+    resposta: "Sim. Se TP53 for wildtype, PD-L1 deve ser ~5%. Se mutante (como Melissa), PD-L1 = 85%. O adapter genoma → vivarium deve ajustar dinamicamente."
+  - pergunta: "A eficiência do checkpoint inhibitor (0.9 = 90%) é adequada?"
+    resposta: "Sim, baseado em dados clínicos de avelumab. O bloqueio de 90% é realista para concentrações terapêuticas (Ctrough ~1.2 μM)."
+  - pergunta: "O Vivarium considera a rigidez da matriz (Morpheus) como barreira física para infiltração CD8?"
+    resposta: "Ainda não. Atualmente a infiltração CD8 depende apenas de PD-L1 e pH. A rigidez de Morpheus deve ser integrada como fator modulador da infiltração."
+  - pergunta: "O módulo fluxo_metabolico.py (separado) e evasao_imune.py devem ser integrados ou são arquivos auxiliares?"
+    resposta: "São arquivos auxiliares vazios (placeholders). O código principal está em vivarium.py. Podem ser usados para refatoração futura, dividindo metabolismo e imunologia."
+síntese: |
+  ## Síntese — Interação 1: Vivarium — Microambiente Tumoral
+  ### Propósito
+  Simular a evolução temporal do microambiente tumoral de HGSOC, com foco em imunologia e resposta a checkpoint inhibitors.
+  ### Status: ✅ COMPLETO (90%)
+  - Modelo matemático implementado e testado
+  - 11 variáveis de estado com ODE acopladas
+  - Dinâmica metabólica (Warburg), acidificação, evasão imune
+  - Checkpoint inhibitor (anti-PD-L1) funcional
+  ### Pendências
+  - Integração formal com Alpha Genome (TP53 → PD-L1)
+  - Integração com Alpha Fold 3 (Kd → dose)
+  - Acoplamento com Morpheus (rigidez → infiltração CD8)
+  - Validação com dados clínicos reais
+  ### Comandos a Executar (após autorização)
+  1. Criar adapter_genoma_vivarium.py para calibração genômica
+  2. Criar adapter_alphafold_vivarium.py para dose otimizada
+  3. Implementar acoplamento rigidez → infiltração CD8
+  ### Observação
+  O status só será alterado quando o observador disser que mudou.
+  Nenhuma ação será tomada sem autorização explícita do observador.
+status: "meio"

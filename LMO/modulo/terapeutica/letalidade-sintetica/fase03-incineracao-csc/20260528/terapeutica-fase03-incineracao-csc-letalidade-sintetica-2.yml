@@ -1,0 +1,45 @@
+dominio: "pemap.etfactura.guaranicolaborativo"
+modulo: "terapeutica"
+construcao: "fase03-incineracao-csc"
+interação: 2
+observador: "hablarcon.marvila@gmail.com"
+premissas: |
+  - ⭐ INTERAÇÃO 2 — FASE 03 VALIDADA PELO LAUDO REAL
+  - Laudo Dasa Genômica: BRCA1 POSITIVO + HRD POSITIVO
+  - Isso CONFIRMA que a letalidade sintética é o mecanismo correto
+  - PARP sensibilidade: 4.0x (BRCA1 + HRD composto)
+  - A Fase 03 deixa de ser experimental e se torna o IMPERATIVO CLÍNICO
+  - As drogas prioritárias são: Olaparibe (PARP), Niraparibe (PARP), Adavosertibe (WEE1)
+  - A combinação PARP + WEE1 em TP53 mutante maximiza eliminação de CSCs
+  - Nenhuma ação pode ser executada sem autorização explícita do observador
+  - Cada nova interação nesta construção deve incrementar o campo interação e gerar novo arquivo
+avaliacao: "Laudo real confirma BRCA1+HRD positivo. Ticket TICKET-001 documenta bifurcação. adapter_alphafold_morpheus.py criado com priorização. Material existente em terapeutica/letalidade_sintetica/ (parp/, wee1/, ens_nano/) agora é PRIORITÁRIO. Fase 03 no YAML ainda disabled (enabled: false) — aguarda autorização para ativar."
+analise:
+  - pergunta: "Observador, com o laudo confirmando BRCA1+HRD, qual o mecanismo principal da Fase 03?"
+    resposta: "Letalidade sintética TRÍPLICE: (1) PARP inibidor aproveita BRCA1 mutante → colapso de reparo de DNA; (2) WEE1 inibidor em TP53 mutante → catástrofe mitótica; (3) siRNA anti-Sox2 → perda de pluripotência. Efeito combinado elimina CSCs."
+  - pergunta: "Qual PARP inibidor priorizar: Olaparibe ou Niraparibe?"
+    resposta: "Olaparibe para docking primário (mais dados clínicos em HGSOC BRCA+). Niraparibe como alternativa (meia-vida de 36h permite dose única diária, vantagem prática). Ambos devem ser dockados."
+  - pergunta: "A sinergia WEE1 + PARP está documentada em algum material existente?"
+    resposta: "Sim. wee1_p53_mutante.ipynb em terapeutica/letalidade_sintetica/wee1/ e sinergia_niraparibe.py em terapeutica/letalidade_sintetica/parp/. Esses materiais agora são PRIORITÁRIOS para integração."
+  - pergunta: "Devemos ativar a Fase 03 no YAML imediatamente?"
+    resposta: "Sim. enabled: true. Mas a simulação real só funcionará completamente após integração do Alpha Fold 3 (parâmetros de docking) e do modelo WEE1+PARP."
+síntese: |
+  ## Síntese — Interação 2: Fase 03 Validada pelo Laudo Real
+  ### Contexto Histórico
+  A Fase 03 era a aposta mais ousada do protocolo PEMAP. Dependia de uma vulnerabilidade que só existia no papel. Agora ela é REAL.
+  ### O que mudou
+  1. BRCA1 POSITIVO + HRD POSITIVO = Letalidade sintética CONFIRMADA
+  2. PARP sensibilidade 4.0x (vs 2.0x simulado)
+  3. Olaparibe/Niraparibe se tornam drogas #1 para docking
+  4. Sinergia WEE1 + PARP + TP53 mutante = caminho validado
+  5. adapter_alphafold_morpheus.py prioriza PARP sobre Avelumab
+  ### Próximos passos (após autorização)
+  1. Ativar Fase 03 no YAML (enabled: true)
+  2. Integrar wee1_p53_mutante.ipynb como módulo do Morpheus/Vivarium
+  3. Integrar dados de resposta_dose_olaparibe.csv
+  4. Modelar efeito combinado PARP + WEE1
+  5. Implementar siRNA anti-Sox2 como mecanismo de perda de pluripotência
+  ### Observação
+  O status só será alterado quando o observador disser que mudou.
+  Nenhuma ação será tomada sem autorização explícita do observador.
+status: "meio"

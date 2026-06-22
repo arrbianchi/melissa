@@ -1,0 +1,47 @@
+dominio: "pemap.etfactura.guaranicolaborativo"
+modulo: "orquestrador"
+construcao: "orquestracao-3-fases"
+interação: 1
+observador: "hablarcon.marvila@gmail.com"
+premissas: |
+  - O orquestrador coordena a simulação sequencial das 3 fases terapêuticas
+  - Fase 01: Desmascaramento imune (42 dias, anti-PD-L1 avelumab Q2W)
+  - Fase 02: Destruição estromal (30 dias, FAK inibidor defantinibe)
+  - Fase 03: Incineração de CSCs (21 dias, nanopartículas anti-Sox2 + WEE1 inibidor)
+  - Morpheus e Vivarium evoluem acoplados a cada passo de tempo
+  - A ordem das fases é fixa: Fase 01 → Fase 02 → Fase 03
+  - Cada fase só inicia se a anterior completou com sucesso (ou override manual)
+  - Nenhuma ação pode ser executada sem autorização explícita do observador
+  - Cada nova interação nesta construção deve incrementar o campo interação e gerar novo arquivo
+avaliacao: "Código implementado em simulacao/orquestrador_gemeo_digital.py. Classe OrquestradorGemeoDigital coordena Morpheus + Vivarium. Métodos para cada fase: simular_fase_01_desmascaramento_imune(), simular_fase_02_destruicao_estromal(), simular_fase_03_incineracao_cscs(). Fase 01 funcional; Fase 02 e 03 desabilitadas por padrão (enabled: false no YAML). Logging e salvamento de resultados implementados."
+analise:
+  - pergunta: "Observador, devemos ativar a Fase 02 por padrão na configuração?"
+    resposta: "Não ainda. Fase 02 requer o adapter Alpha Fold 3 (Ki do defantinibe) para parametrização correta da eficácia do FAK inibidor. Manter disabled até Alpha Fold 3 estar implementado."
+  - pergunta: "O tempo total de simulação (90 dias) é suficiente para as 3 fases?"
+    resposta: "Sim. 42 + 30 + 21 = 93 dias, com 3 dias de margem. O limite de 90 dias no YAML deve ser ajustado para 100 dias para acomodar todas as fases."
+  - pergunta: "O orquestrador deve suportar simulação paralela de fases (ex: Fase 01 + 02 concomitantes)?"
+    resposta: "Futuramente sim (combinação sinérgica). Por enquanto, manter sequencial para clareza dos efeitos individuais de cada intervenção."
+  - pergunta: "O relatório gerado pelo orquestrador é suficiente para análise clínica?"
+    resposta: "É um bom ponto de partida. Deve ser expandido para incluir predições RECIST (resposta tumoral), irRECIST (resposta imune) e biomarcadores circulantes."
+síntese: |
+  ## Síntese — Interação 1: Orquestrador — Coordenação das 3 Fases Terapêuticas
+  ### Propósito
+  Coordenar a simulação integrada das intervenções terapêuticas em sequência lógica.
+  ### Status: ✅ COMPLETO (75%)
+  - Framework de orquestração implementado e funcional
+  - Fase 01 operacional (desmascaramento imune)
+  - Fase 02 e 03 implementadas mas desabilitadas (aguardando Alpha Genome + Alpha Fold 3)
+  - Logging, salvamento CSV/HDF5 e relatório JSON implementados
+  ### Pendências
+  - Ativar Fase 02 quando Alpha Fold 3 estiver pronto
+  - Ativar Fase 03 quando Alpha Genome + Alpha Fold 3 estiverem prontos
+  - Expandir relatório com métricas clínicas (RECIST, irRECIST)
+  - Criar modo combinado (Fase 01 + 02 concomitante)
+  ### Comandos a Executar (após autorização)
+  1. Ajustar dia_fim_simulacao para 100 dias no YAML
+  2. Implementar modo combinado de fases (opcional)
+  3. Expandir relatório com métricas de resposta imune
+  ### Observação
+  O status só será alterado quando o observador disser que mudou.
+  Nenhuma ação será tomada sem autorização explícita do observador.
+status: "meio"

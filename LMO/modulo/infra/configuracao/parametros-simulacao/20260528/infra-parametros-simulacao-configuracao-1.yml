@@ -1,0 +1,39 @@
+dominio: "pemap.etfactura.guaranicolaborativo"
+modulo: "infra"
+construcao: "parametros-simulacao"
+interação: 1
+observador: "hablarcon.marvila@gmail.com"
+premissas: |
+  - A configuração centralizada em config/parametros_gemeo_digital.yaml define todos os parâmetros biológicos e numéricos
+  - Seções: paciente, morpheus, vivarium, terapeutica, simulacao, constantes
+  - O ConfiguradorGemeoDigital (base_gemeo_digital.py) carrega e valida o YAML
+  - Acesso aninhado via método obter('secao.subsecao.chave')
+  - O YAML deve ser a fonte única de verdade para parâmetros
+  - Nenhuma ação pode ser executada sem autorização explícita do observador
+  - Cada nova interação nesta construção deve incrementar o campo interação e gerar novo arquivo
+avaliacao: "Arquivo config/parametros_gemeo_digital.yaml completo e funcional. ConfiguradorGemeoDigital implementado e testado. Parâmetros biológicos realistas para HGSOC. Seção terapeutica com controles de enable/disable para cada fase. Constantes biológicas documentadas."
+analise:
+  - pergunta: "Observador, devemos mover a configuração para um banco de dados (SQLite) ou manter YAML?"
+    resposta: "Manter YAML para simplicidade e versionamento. Config é pequena (~200 linhas) e versionada no git. Banco de dados seria overengineering."
+  - pergunta: "O tempo de simulação (90 dias) deve ser ajustado para 100 dias?"
+    resposta: "Sim. 42 + 30 + 21 = 93 dias. Ajustar para 100 dias dá margem. Também adicionar parâmetro de tolerância (ex: dias_extras: 7)."
+  - pergunta: "Devemos versionar diferentes configurações (ex: melissa_v1.yaml, melissa_v2.yaml)?"
+    resposta: "Sim. Útil para rastrear mudanças de parâmetros entre iterações de validação clínica."
+síntese: |
+  ## Síntese — Interação 1: Parâmetros de Simulação
+  ### Propósito
+  Gerenciar centralizadamente todos os parâmetros biológicos e numéricos do pipeline.
+  ### Status: ✅ COMPLETO (95%)
+  - YAML completo e funcional
+  - ConfiguradorGemeoDigital implementado
+  - Versionamento git-friendly
+  ### Pendências
+  - Ajustar dia_fim_simulacao para 100 dias
+  - Adicionar versões de configuração (v1, v2, etc.)
+  ### Comandos a Executar (após autorização)
+  1. Ajustar dia_fim_simulacao de 90 para 100 no YAML
+  2. Criar cópia versionada (melissa_v1.yaml)
+  ### Observação
+  O status só será alterado quando o observador disser que mudou.
+  Nenhuma ação será tomada sem autorização explícita do observador.
+status: "meio"

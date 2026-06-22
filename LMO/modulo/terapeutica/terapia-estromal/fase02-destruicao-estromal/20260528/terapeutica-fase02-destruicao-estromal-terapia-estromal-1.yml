@@ -1,0 +1,45 @@
+dominio: "pemap.etfactura.guaranicolaborativo"
+modulo: "terapeutica"
+construcao: "fase02-destruicao-estromal"
+interação: 1
+observador: "hablarcon.marvila@gmail.com"
+premissas: |
+  - Fase 02: Destruição da barreira física estromal via inibidores
+  - Droga principal: Defantinibe (VS-6063) — inibidor de FAK (Focal Adhesion Kinase)
+  - Droga auxiliar: Galunisertibe — inibidor de TGF-β (opcional)
+  - Mecanismo: FAK é essencial para adesão e migração de CAFs; sua inibição causa apoptose de CAFs
+  - Consequência: redução da densidade de CAFs → queda da síntese de colágeno → redução da rigidez
+  - A eficácia do defantinibe depende do Ki (vindo do Alpha Fold 3)
+  - Duração: 30 dias
+  - Sinergia com Fase 01: rigidez reduzida → melhor infiltração CD8
+  - Nenhuma ação pode ser executada sem autorização explícita do observador
+  - Cada nova interação nesta construção deve incrementar o campo interação e gerar novo arquivo
+avaliacao: "Fase 02 implementada no orquestrador (simular_fase_02_destruicao_estromal) mas desabilitada (enabled: false no YAML). Método ativar_inibidor_fak() existe no Morpheus. Parâmetros: defantinibe, dose 400 mg/dia. Ainda não integrada com Alpha Fold 3 (Ki). Scripts auxiliares em roteiro/fase_02_destruicao/ (bloqueio_tgfb.py, inibidor_fak.csv)."
+analise:
+  - pergunta: "Observador, devemos ativar a Fase 02 mesmo sem Alpha Fold 3, usando valores genéricos?"
+    resposta: "Não. A eficácia do FAK inibidor é altamente dependente do Ki para o genótipo específico. Sem Alpha Fold 3, usaríamos valores genéricos que podem não refletir a realidade de Melissa."
+  - pergunta: "O bloqueio de TGF-β (galunisertibe) é necessário ou apenas o FAK basta?"
+    resposta: "FAK é suficiente para Fase 02 inicial. Galunisertibe pode ser adicionado como reforço em caso de resposta subótima. Manter como opcional."
+  - pergunta: "Os scripts em roteiro/fase_02_destruicao/ (bloqueio_tgfb.py, inibidor_fak.csv) devem ser integrados ao pipeline?"
+    resposta: "Sim. Eles contêm dados de referência e modelos auxiliares. Devem ser revisados e integrados como módulos de validação ou calibração."
+síntese: |
+  ## Síntese — Interação 1: Fase 02 — Destruição Estromal
+  ### Propósito
+  Desmoronar a barreira física do tumor eliminando CAFs e reduzindo rigidez da matriz.
+  ### Status: 🟡 PARCIAL (60%)
+  - Framework implementado no orquestrador e Morpheus
+  - Método ativar_inibidor_fak() funcional
+  - Desabilitado até Alpha Fold 3 estar integrado
+  ### Pendências
+  - Integrar Ki do defantinibe (Alpha Fold 3) → k_morte_caf_fak
+  - Ativar Fase 02 no YAML após integração
+  - Revisar e integrar scripts de roteiro/fase_02_destruicao/
+  - Validar predição de redução de rigidez com MRI
+  ### Comandos a Executar (após autorização)
+  1. Integrar adapter Alpha Fold 3 → Morpheus (Ki → eficácia FAK)
+  2. Ativar Fase 02 no YAML (enabled: true)
+  3. Integrar dados de inibidor_fak.csv ao modelo
+  ### Observação
+  O status só será alterado quando o observador disser que mudou.
+  Nenhuma ação será tomada sem autorização explícita do observador.
+status: "início"

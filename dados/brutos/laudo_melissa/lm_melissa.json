@@ -1,0 +1,57 @@
+{
+  "dominio": "pemap.etfactura.guaranicolaborativo",
+  "modulo": "alpha_genome",
+  "construcao": "laudo-real-melissa",
+  "interacao": 1,
+  "observador": "hablarcon.marvila@gmail.com",
+  "data": "2026-05-28",
+  "fonte": "Dasa Genômica — Encaminhamento Dra. Luana Manhães",
+  "paciente": "Melissa Caetano",
+  "diagnostico": "Carcinoma Seroso de Alto Grau (HGSOC) — Estádio IV",
+  "status_clinico": {
+    "citorreducao_primaria": "realizada",
+    "quimioterapia_atual": "ativa",
+    "teste_germinativo_solicitado": true,
+    "observacao": "Aguardando resultado do teste germinativo para distinguir BRCA1 somático vs germinativo"
+  },
+  "achados_genomicos": {
+    "BRCA1": {
+      "status": "POSITIVO",
+      "classificacao": "mutacao_patogenica",
+      "implicacao": "Abolição completa de recombinação homóloga → PARP ultra-sensível"
+    },
+    "HRD": {
+      "status": "POSITIVO",
+      "score": 12.0,
+      "threshold_clinico": 0.0,
+      "interpretacao": "HRD Positivo confirma deficiência de reparo homólogo. Score +12.0 indica instabilidade genômica significativa.",
+      "nota": "O score HRD do Dasa Genômica usa escala diferente (threshold ≥0). O score de +12.0 é fortemente positivo."
+    }
+  },
+  "imperativo_clinico": {
+    "tipo": "letalidade_sintetica",
+    "mecanismo": "BRCA1 mutante + PARP inibidor → colapso por falta de reparo de DNA",
+    "drogas_candidatas": ["Olaparibe", "Niraparibe", "Rucaparibe"],
+    "sinergia_WEE1": "Adavosertibe + PARP inibidor em TP53 mutante maximiza letalidade sintética",
+    "prioridade": "ALTA — Fase 03 do protocolo PEMAP validada"
+  },
+  "bifurcacao_lmo": {
+    "modelo_anterior": {
+      "BRCA": "wildtype (simulado)",
+      "HRD": "42.5 (simulado)",
+      "PARP_sensibilidade": "2.0x (moderado)",
+      "Fase_03": "desabilitada (dependente de confirmação)"
+    },
+    "modelo_novo": {
+      "BRCA": "BRCA1 POSITIVO (laudo real)",
+      "HRD": "POSITIVO score +12.0 (laudo real)",
+      "PARP_sensibilidade": "4.0x (BRCA1 mutante x HRD positivo = efeito combinado)",
+      "Fase_03": "VALIDADA — ativar imediatamente"
+    }
+  },
+  "assinaturas": {
+    "encaminhamento": "Dra. Luana Manhães — Oncologista",
+    "laudo_genomico": "Dasa Genômica — BRCA1/HRD Painel",
+    "observador_lmo": "hablarcon.marvila@gmail.com"
+  }
+}

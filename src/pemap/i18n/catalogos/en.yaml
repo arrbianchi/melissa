@@ -1,0 +1,80 @@
+# PEMAP - Translation Catalog (English)
+# =======================================
+
+pipeline:
+  iniciando: "Starting PEMAP pipeline..."
+  modulo_concluido: "Module {modulo} completed in {tempo}s"
+  pipeline_concluido: "Pipeline completed successfully in {tempo_total}s"
+  pipeline_falhou: "Pipeline failed at module {modulo}"
+  modulo_pulado: "Module {modulo} skipped: dependency not satisfied"
+  executando_modulo: "Executing module: {modulo}"
+  validando_dag: "Validating dependency graph..."
+  dag_valido: "Dependency graph is valid"
+  ciclo_detectado: "Cycle detected: {ciclo}"
+
+modulos:
+  genomica: "Genomics (Alpha Genome)"
+  alphafold: "Atomic Modeling (AlphaFold 3)"
+  morpheus: "Mechanobiology (Morpheus)"
+  vivarium: "Tumor Microenvironment (Vivarium)"
+  terapeutica: "Therapeutic Protocol"
+
+relatorio:
+  titulo: "Oncological Analysis Report - PEMAP"
+  paciente: "Patient"
+  id: "ID"
+  idade: "Age"
+  diagnostico: "Diagnosis"
+  estadiamento: "Staging"
+  genoma: "Genomic Profile"
+  tp53: "TP53"
+  brca1: "BRCA1"
+  brca2: "BRCA2"
+  hrd: "HRD"
+  parp_sensibilidade: "PARP Sensitivity"
+  pdl1: "PD-L1 Expression"
+  recomendacao: "Therapeutic Recommendation"
+  fase: "Phase"
+  duracao: "Duration"
+  drogas: "Drugs"
+  resultado: "Result"
+  massa_tumoral_final: "Final Tumor Mass"
+  reducao_percentual: "Percentage Reduction"
+  status: "Status"
+  concluido: "Completed"
+  pendente: "Pending"
+  falhou: "Failed"
+
+fases:
+  fase_01:
+    nome: "Phase 01: Immune Unmasking"
+    descricao: "Immune checkpoint inhibition (anti-PD-L1) to unmask tumor cells"
+    droga: "Avelumab (anti-PD-L1)"
+    duracao: "42 days"
+  fase_02:
+    nome: "Phase 02: Stromal Destruction"
+    descricao: "FAK inhibition to collapse the rigid extracellular matrix"
+    droga: "Defactinib (FAK inhibitor)"
+    duracao: "30 days"
+  fase_03:
+    nome: "Phase 03: CSC Incineration"
+    descricao: "Synthetic lethality via PARP + WEE1 + anti-Sox2"
+    drogas: "Olaparib + Adavosertib + siRNA-Sox2"
+    duracao: "21 days"
+    validada: "VALIDATED - BRCA1+ and HRD+ confirmed"
+
+cli:
+  bem_vindo: "PEMAP - Oncological Analysis Pipeline"
+  erro_paciente_nao_encontrado: "Patient file not found: {caminho}"
+  erro_validacao: "Validation error: {erro}"
+  paciente_valido: "Patient data validated successfully"
+  template_criado: "Template created at: {caminho}"
+  sem_resultados: "No results found. Run 'pemap run' first."
+  idioma: "Language"
+  formato: "Format"
+  saida: "Output"
+
+status_lmo:
+  inicio: "start"
+  meio: "middle"
+  completude: "complete"
